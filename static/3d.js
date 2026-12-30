@@ -2,7 +2,7 @@
   if (!window.THREE) return;
 
   const THREE = window.THREE;
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector("#3d-experience");
   if (!hero) return;
 
   const canvas = document.createElement("canvas");

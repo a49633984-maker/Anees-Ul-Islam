@@ -731,3 +731,63 @@ body {
     display: none;
   }
 }
+
+
+/* Dedicated 3D experience section */
+.experience-3d {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+  margin: 50px 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, #fce5ef 0%, #f8eef1 45%, #fff 100%);
+}
+
+.experience-3d-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.experience-3d-content h2 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.1;
+  margin: 22px 0;
+  color: #24202a;
+}
+
+.experience-3d-content h2 em {
+  color: #e84d91;
+}
+
+.experience-3d-content p:not(.eyebrow) {
+  color: #746875;
+  font-size: 16px;
+}
+
+.experience-3d-label {
+  display: inline-block;
+  margin-top: 45px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a17c91;
+}
+
+.experience-3d #scene3d {
+  z-index: 1;
+}
+
+@media(max-width:700px) {
+  .experience-3d {
+    min-height: 520px;
+    padding: 75px 18px;
+  }
+}
