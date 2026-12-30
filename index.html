@@ -201,6 +201,18 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
  .project-copy{padding:38px 28px}
  .project-copy h3{font-size:27px}
 }
+.skills{padding:64px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skills-inner{display:flex;align-items:center;gap:44px;flex-wrap:wrap}
+.skills h2{font-family:'Manrope',sans-serif;font-size:15px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;white-space:nowrap}
+.skills h2 em{font-family:'Playfair Display',serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:21px;color:var(--pink)}
+.skill-list{display:flex;flex-wrap:wrap;gap:11px;flex:1}
+.skill{display:inline-flex;align-items:center;gap:9px;background:#fff8f3;border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-size:13px;font-weight:700;color:#443a52;transition:.3s}
+.skill i{width:7px;height:7px;border-radius:50%;background:var(--grad);flex:none}
+.skill:hover{transform:translateY(-3px);border-color:#f5c3d4;box-shadow:0 12px 26px rgba(110,45,90,.13);color:var(--pink-deep)}
+@media(max-width:820px){
+ .skills{padding:52px 0}
+ .skills-inner{gap:26px}
+}
 @media(max-width:900px){
  .cards{grid-template-columns:1fr 1fr}
  .chip-a{left:-8px}.chip-b{right:-8px}
@@ -311,6 +323,20 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
   </div>
  </div>
 </section>
+<section class="skills">
+ <div class="container skills-inner reveal">
+  <h2>Tools I <em>work with</em></h2>
+  <div class="skill-list">
+   <span class="skill"><i></i>HTML</span>
+   <span class="skill"><i></i>CSS</span>
+   <span class="skill"><i></i>JavaScript</span>
+   <span class="skill"><i></i>Git</span>
+   <span class="skill"><i></i>GitHub</span>
+   <span class="skill"><i></i>Termux</span>
+   <span class="skill"><i></i>Responsive Design</span>
+  </div>
+ </div>
+</section>
 <section class="services" id="services">
  <div class="container">
   <div class="section-head reveal">
@@ -378,14 +404,14 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
    <p class="section-desc">For questions, collaboration ideas or general inquiries, feel free to reach out.</p>
    <div class="contact-info">
     <div class="contact-row"><span class="ic">✉</span><div><small>EMAIL</small><a href="mailto:a49633984@gmail.com">a49633984@gmail.com</a></div></div>
-    <div class="contact-row"><span class="ic">✆</span><div><small>WHATSAPP</small><a href="https://wa.me/923400480263" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+    <div class="contact-row"><span class="ic">✆</span><div><small>WHATSAPP</small><a href="https://wa.me/923400480263?text=Assalam-o-Alaikum%20Anees%2C%20I%20visited%20your%20website%20and%20I%20would%20like%20to%20talk%20to%20you." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
     <div class="contact-row"><span class="ic">⌖</span><div><small>LOCATION</small><strong>Pakistan</strong></div></div>
    </div>
   </div>
   <div class="contact-card reveal">
    <h3>Start a conversation.</h3>
    <p>Choose your preferred way to get in touch. I look forward to hearing from you.</p>
-   <a class="btn" href="https://wa.me/923400480263" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
+   <a class="btn" href="https://wa.me/923400480263?text=Assalam-o-Alaikum%20Anees%2C%20I%20visited%20your%20website%20and%20I%20would%20like%20to%20talk%20to%20you." target="_blank" rel="noopener">Message on WhatsApp ↗</a>
    <a class="btn btn-outline" href="mailto:a49633984@gmail.com">Send Me an Email</a>
   </div>
  </div>
@@ -397,7 +423,7 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
   <div class="footer-links"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
  </div>
 </footer>
-<a class="whatsapp" href="https://wa.me/923400480263" target="_blank" rel="noopener">✆ &nbsp;WHATSAPP</a>
+<a class="whatsapp" href="https://wa.me/923400480263?text=Assalam-o-Alaikum%20Anees%2C%20I%20visited%20your%20website%20and%20I%20would%20like%20to%20talk%20to%20you." target="_blank" rel="noopener">✆ &nbsp;WHATSAPP</a>
 <script>
 const menu=document.getElementById('menu');
 const links=document.getElementById('links');
