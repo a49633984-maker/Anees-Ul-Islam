@@ -295,6 +295,22 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
  *,*:before,*:after{animation:none!important;transition:none!important}
  .reveal{opacity:1;transform:none}
 }
+
+.business{background:linear-gradient(135deg,#fff7f2,#ffeef4);padding:100px 6%}
+.biz-card{max-width:1050px;margin:auto;background:#fff;border:1px solid #ffd9e4;border-radius:34px;padding:48px;box-shadow:0 30px 70px rgba(240,68,120,.14);display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:center}
+.biz-tag{color:#f04478;font-weight:800;letter-spacing:2px;font-size:13px}
+.biz-card h2{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:14px 0}
+.biz-card h2 span{background:linear-gradient(90deg,#f04478,#ff884f);-webkit-background-clip:text;color:transparent}
+.biz-card p{color:#666;line-height:1.8}
+.biz-list{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.biz-list li:before{content:"✓ ";color:#f04478;font-weight:900}
+.biz-price{background:linear-gradient(145deg,#f04478,#ff884f);color:#fff;border-radius:28px;padding:34px;text-align:center}
+.biz-price small{letter-spacing:2px;font-weight:700}
+.biz-price strong{display:block;font-size:52px;margin:10px 0}
+.biz-price p{color:#fff;opacity:.92}
+.biz-btn{display:block;background:#fff;color:#e73568;text-decoration:none;font-weight:900;padding:16px;border-radius:999px;margin-top:22px}
+.biz-note{font-size:13px;margin-top:14px}
+@media(max-width:760px){.business{padding:70px 5%}.biz-card{grid-template-columns:1fr;padding:30px 24px}.biz-list{grid-template-columns:1fr}.biz-price strong{font-size:44px}}
 </style>
 <meta property="og:site_name" content="Anees Ul Islam">
 <meta name="application-name" content="Anees Ul Islam">
@@ -332,7 +348,7 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
   <a class="brand" href="#home"><img src="static/logo.jpg" alt="Anees Ul Islam logo"><span>ANEES <b>UL ISLAM</b></span></a>
   <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
   <div class="nav-links" id="links">
-   <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#work">WORK</a><a href="#journey">MY APPROACH</a>
+   <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#work">WORK</a><a href="#business">BUSINESS</a><a href="#journey">MY APPROACH</a>
    <a class="nav-button" href="#contact">LET'S CONNECT ↗</a>
   </div>
  </div>
@@ -562,6 +578,32 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
   </article>
   <p class="work-note reveal">More projects are on the way — <em>always moving forward.</em></p>
  </div>
+</section>
+
+<section class="business" id="business">
+  <div class="biz-card reveal">
+    <div>
+      <div class="biz-tag">FOR SHOPS & SMALL BUSINESSES</div>
+      <h2>Website for Your <span>Business</span></h2>
+      <p>Give your shop or business a professional online presence. Customers can see your services, photos, location and contact you directly on WhatsApp.</p>
+      <ul class="biz-list">
+        <li>Mobile-friendly design</li>
+        <li>WhatsApp contact button</li>
+        <li>Business photos & services</li>
+        <li>Google Maps location link</li>
+        <li>Call & email buttons</li>
+        <li>Fast and clean pages</li>
+      </ul>
+      <p><b>Best for:</b> shops, salons, clinics, restaurants, tuition centres and local services.</p>
+    </div>
+    <div class="biz-price">
+      <small>STARTING AT</small>
+      <strong>Rs. 3,000</strong>
+      <p>Final price depends on pages and features you need.</p>
+      <a class="biz-btn" href="https://wa.me/923400480263?text=Assalamualaikum%20Anees%2C%20I%20want%20a%20website%20for%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">Order on WhatsApp ↗</a>
+      <div class="biz-note">Domain charges, if required, are separate.</div>
+    </div>
+  </div>
 </section>
 <section id="journey">
  <div class="container">
