@@ -239,6 +239,11 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
 .weather-preview strong{font-size:52px;line-height:1}
 .weather-preview div{display:flex;gap:9px;margin-top:18px}
 .weather-preview span{flex:1;background:rgba(255,255,255,.1);border-radius:13px;padding:11px 4px;text-align:center;font-size:13px;font-weight:800}
+.work-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 34px}
+.work-stat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;text-align:center}
+.work-stat strong{display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:1;color:var(--pink);margin-bottom:8px}
+.work-stat span{font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#756b82}
+@media(max-width:620px){.work-stats{gap:10px}.work-stat{padding:18px 8px;border-radius:19px}.work-stat strong{font-size:32px}.work-stat span{font-size:10px;letter-spacing:1.2px}}
 @media(max-width:900px){
  .cards{grid-template-columns:1fr 1fr}
  .chip-a{left:-8px}.chip-b{right:-8px}
@@ -385,6 +390,12 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
    <div><div class="section-label">My work</div><h2 class="section-title">Things I have <em>built.</em></h2></div>
    <p class="section-desc">Real projects from my learning journey. This collection will grow as I build more.</p>
   </div>
+  <div class="work-stats reveal">
+   <div class="work-stat"><strong>05</strong><span>Projects</span></div>
+   <div class="work-stat"><strong>04</strong><span>Live Tools</span></div>
+   <div class="work-stat"><strong>01</strong><span>API App</span></div>
+  </div>
+
   <article class="project reveal">
    <div class="project-visual">
     <div class="browser">
