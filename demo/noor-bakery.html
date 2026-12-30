@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor Bakery & Sweets — Demo Website</title>
+<meta name="description" content="Demo bakery website created by Anees Ul Islam.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff8ef;color:#2b1a12}
+a{text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+.top{background:#2b1a12;color:#fff;text-align:center;padding:10px;font-size:14px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-size:26px;font-weight:900}.logo span{color:#e8892b}
+.links a{color:#2b1a12;margin-left:24px;font-weight:700}
+.order{background:#25d366;color:#fff!important;padding:12px 20px;border-radius:999px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center;padding:55px 0 75px}
+.tag{color:#d97706;font-weight:900;letter-spacing:2px;font-size:13px}
+h1{font-size:clamp(44px,7vw,76px);line-height:.98;margin:16px 0}
+h1 span{color:#e8892b}.hero p{font-size:18px;line-height:1.75;color:#6b5548}
+.btn{display:inline-block;background:#e8892b;color:#fff;padding:16px 26px;border-radius:999px;font-weight:900;margin:12px 8px 0 0}
+.btn2{background:#fff;color:#2b1a12;border:1px solid #ead9c8}
+.visual{min-height:470px;border-radius:38px;background:radial-gradient(circle at 30% 25%,#ffe3ae,transparent 35%),linear-gradient(145deg,#f6b352,#b85c1e);display:grid;place-items:center;color:#fff;text-align:center;padding:35px;box-shadow:0 35px 70px rgba(184,92,30,.28)}
+.cake{font-size:120px}.visual h2{font-size:34px;margin:8px 0}
+.menu{padding:70px 0}.menu h2,.visit h2{font-size:42px;margin:10px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.item{background:#fff;border:1px solid #f0ddc9;border-radius:26px;padding:28px}
+.icon{font-size:52px}.item h3{font-size:23px}.item p{color:#6b5548;line-height:1.65}
+.price{font-size:24px;font-weight:900;color:#d97706}
+.visit{background:#2b1a12;color:#fff;border-radius:36px;padding:48px;margin:30px 0 70px}
+.visit p{color:#e8d8ca;line-height:1.8}
+footer{text-align:center;padding:30px;color:#6b5548}
+.float{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:15px 20px;border-radius:999px;font-weight:900;box-shadow:0 15px 35px rgba(0,0,0,.25)}
+@media(max-width:760px){.links a:not(.order){display:none}.hero,.grid{grid-template-columns:1fr}.visual{min-height:360px}.visit{padding:32px 24px}}
+</style>
+</head>
+<body>
+<div class="top">Demo website by Anees Ul Islam — Your business can look like this</div>
+<header class="wrap"><nav>
+<div class="logo">NOOR <span>BAKERY</span></div>
+<div class="links">
+<a href="#menu">Menu</a><a href="#visit">Visit</a>
+<a class="order" href="https://wa.me/923400480263?text=Assalamualaikum%2C%20I%20saw%20the%20demo%20bakery%20website.%20I%20want%20a%20website%20for%20my%20business.">WhatsApp Order</a>
+</div></nav></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<div class="tag">FRESH EVERY MORNING</div>
+<h1>Fresh Taste,<br><span>Happy Moments.</span></h1>
+<p>Delicious cakes, biscuits and traditional sweets made fresh for your family celebrations and everyday tea time.</p>
+<a class="btn" href="#menu">See Our Menu ↓</a>
+<a class="btn btn2" href="#visit">Visit Our Shop</a>
+</div>
+<div class="visual"><div>
+<div class="cake">🎂</div>
+<h2>Fresh Cakes Daily</h2>
+<p>Birthday • Wedding • Tea Time</p>
+</div></div>
+</section>
+<section class="menu" id="menu">
+<div class="tag">OUR SPECIALITIES</div>
+<h2>Fresh & Delicious</h2>
+<div class="grid">
+<article class="item"><div class="icon">🎂</div><h3>Birthday Cakes</h3><p>Soft, fresh and beautifully decorated cakes for every celebration.</p><div class="price">From Rs. 1,200</div></article>
+<article class="item"><div class="icon">🍪</div><h3>Fresh Biscuits</h3><p>Crispy biscuits perfect with evening tea and for guests.</p><div class="price">From Rs. 450 / kg</div></article>
+<article class="item"><div class="icon">🍬</div><h3>Traditional Sweets</h3><p>Barfi, gulab jamun and other favourite sweets made fresh daily.</p><div class="price">From Rs. 900 / kg</div></article>
+<article class="item"><div class="icon">🥐</div><h3>Bakery Items</h3><p>Patties, rolls, buns and snacks for breakfast and tea time.</p><div class="price">From Rs. 80</div></article>
+<article class="item"><div class="icon">🍞</div><h3>Fresh Bread</h3><p>Soft bread and buns baked every morning.</p><div class="price">From Rs. 120</div></article>
+<article class="item"><div class="icon">🎁</div><h3>Gift Boxes</h3><p>Sweet and biscuit boxes for Eid, weddings and special occasions.</p><div class="price">From Rs. 1,500</div></article>
+</div>
+</section>
+<section class="visit" id="visit">
+<div class="tag">VISIT US</div>
+<h2>Come, Taste the Freshness</h2>
+<p><b>Open Daily:</b> 7:00 AM — 11:00 PM</p>
+<p><b>Location:</b> Main Bazaar Road, Pakistan</p>
+<p><b>Call / WhatsApp:</b> 0340 0480263</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Main+Bazaar+Pakistan" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+<a class="btn" href="https://wa.me/923400480263?text=Assalamualaikum%2C%20I%20saw%20the%20demo%20bakery%20website.%20I%20want%20a%20website%20for%20my%20business.">Order on WhatsApp</a>
+</section>
+</main>
+<footer>
+<b>NOOR BAKERY & SWEETS</b><br>
+Demo website created by Anees Ul Islam
+</footer>
+<a class="float" href="https://wa.me/923400480263?text=Assalamualaikum%2C%20I%20saw%20the%20demo%20bakery%20website.%20I%20want%20a%20website%20for%20my%20business.">💬 WhatsApp</a>
+</body>
+</html>
