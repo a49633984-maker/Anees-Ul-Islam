@@ -227,6 +227,13 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
 .calculator-preview div{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .calculator-preview span{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 4px;text-align:center;font-weight:800;font-size:14px}
 .calculator-preview .pink{background:var(--grad)}
+.work{counter-reset:project}
+.work .project{counter-increment:project}
+.work .project-copy::before{content:'0' counter(project);display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:34px;line-height:1;color:var(--pink);margin-bottom:18px}
+@media(min-width:901px){
+ .work .project:nth-of-type(even) .project-visual{order:2}
+ .work .project:nth-of-type(even) .project-copy{order:1}
+}
 @media(max-width:900px){
  .cards{grid-template-columns:1fr 1fr}
  .chip-a{left:-8px}.chip-b{right:-8px}
