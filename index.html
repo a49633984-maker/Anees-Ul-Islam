@@ -213,6 +213,9 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
  .skills{padding:52px 0}
  .skills-inner{gap:26px}
 }
+.work .project + .project{margin-top:34px}
+.password-preview{margin-top:24px;background:#241d33;color:#fff;border-radius:18px;padding:18px;font-family:monospace;font-size:clamp(15px,4vw,21px);letter-spacing:1px;word-break:break-all}
+.password-preview small{display:block;font-family:Arial,sans-serif;color:#ffb3c8;letter-spacing:2px;margin-bottom:10px}
 @media(max-width:900px){
  .cards{grid-template-columns:1fr 1fr}
  .chip-a{left:-8px}.chip-b{right:-8px}
@@ -377,6 +380,25 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
     <p>My personal portfolio website, designed and built by me. It features a premium pink and orange identity, a responsive layout for mobile and desktop, smooth scroll animations and direct WhatsApp and email contact.</p>
     <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span><span>Responsive Design</span></div>
     <a class="btn" href="#home">View Live Website ↗</a>
+   </div>
+  </article>
+  <article class="project reveal">
+   <div class="project-visual">
+    <div class="browser">
+     <div class="browser-bar"><i></i><i></i><i></i><span>password-generator</span></div>
+     <div class="browser-body">
+      <small>WEB TOOL</small>
+      <strong>Strong password,<br><em>in one tap.</em></strong>
+      <div class="password-preview"><small>GENERATED PASSWORD</small>K7#mP9!xQ2$vL8@a</div>
+     </div>
+    </div>
+   </div>
+   <div class="project-copy">
+    <span class="tag">JavaScript Project</span>
+    <h3>Password Generator</h3>
+    <p>A useful web tool that creates strong passwords instantly. Users can choose the password length, select uppercase letters, lowercase letters, numbers and symbols, then copy the result with one tap.</p>
+    <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span></div>
+    <a class="btn" href="projects/password-generator.html">Try Live Project ↗</a>
    </div>
   </article>
   <p class="work-note reveal">More projects are on the way — <em>always moving forward.</em></p>
