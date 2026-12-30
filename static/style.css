@@ -322,3 +322,322 @@ color:var(--pink);font-size:27px;background:#fff0ed
 *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 .reveal{opacity:1;transform:none}
 }
+
+/* =========================================
+   ANEES UL ISLAM — IMMERSIVE 3D EXPERIENCE
+========================================= */
+
+:root {
+  --pink: #f13d83;
+  --orange: #ff8955;
+  --ink: #291b30;
+  --bg: #fff5f7;
+}
+
+body {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 12%, #ffd6e5 0%, transparent 36%),
+    radial-gradient(ellipse at 88% 45%, #ffe0ca 0%, transparent 35%),
+    linear-gradient(135deg, #fff8fb, #fff0e8 55%, #fff7fa);
+}
+
+#scene3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 40%, #803c68aa, transparent 45%),
+    linear-gradient(125deg, #24172f, #42223e 55%, #71364e);
+  color: white;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(110deg, transparent 40%, #ff9b7b18),
+    radial-gradient(circle at 75% 50%, #ff77a533, transparent 35%);
+}
+
+.hero-copy,
+.portrait-area {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  color: #fff8fb;
+  text-shadow: 0 8px 35px #ff76a544;
+}
+
+.hero h1 em {
+  background: linear-gradient(100deg, #ff83b1, #ffad72);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero .intro {
+  color: #f3dce9;
+}
+
+.hero .eyebrow,
+.hero .hero-kicker,
+.hero .hero-meta {
+  color: #ffd8e8;
+}
+
+.portrait-area {
+  perspective: 1100px;
+}
+
+.portrait-frame {
+  transform-style: preserve-3d;
+  border: 1px solid #ffffff65;
+  border-radius: 30px;
+  padding: 10px;
+  background: linear-gradient(145deg, #ffffff55, #ffffff0b 50%, #ff8d9e55);
+  box-shadow:
+    0 35px 90px #10071877,
+    inset 0 1px 1px #ffffffaa,
+    0 0 55px #ff619955;
+  backdrop-filter: blur(18px);
+  transition: transform .25s ease, box-shadow .4s ease;
+}
+
+.portrait-frame:hover {
+  box-shadow:
+    0 45px 100px #10071888,
+    0 0 75px #ff619988;
+}
+
+.portrait-inner {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.portrait-inner img {
+  filter: saturate(1.08) contrast(1.04);
+  transform: translateZ(28px);
+}
+
+.portrait-caption {
+  background: linear-gradient(110deg, #3c233c, #6c3454);
+  color: white;
+  border-radius: 0 0 18px 18px;
+}
+
+.floating-chip {
+  background: #fff9f4eF;
+  color: #46243c;
+  border: 1px solid #ffffff;
+  box-shadow: 0 18px 45px #180c2633;
+  backdrop-filter: blur(18px);
+}
+
+.orbit {
+  border-color: #ff9cba77;
+  box-shadow: 0 0 30px #ff79ad22;
+}
+
+.ticker {
+  background: linear-gradient(90deg, #ef397d, #ff8058, #ef397d);
+  box-shadow: 0 15px 40px #e94b7625;
+}
+
+.feature-section {
+  background: #fff8f5a8;
+  backdrop-filter: blur(8px);
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ffffff;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffffed, #fff0f3d9);
+  box-shadow: 0 18px 45px #5b24400e, inset 0 1px #ffffff;
+  transform-style: preserve-3d;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.feature-card:before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -90px;
+  top: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff85ad66, transparent 70%);
+  transition: transform .5s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-12px) rotateX(3deg);
+  box-shadow: 0 30px 65px #7a2b4c20;
+}
+
+.feature-card:hover:before {
+  transform: scale(1.8);
+}
+
+.feature-icon {
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f13d83, #ff925f);
+  color: white;
+  box-shadow: 0 12px 25px #ed397744;
+}
+
+.value {
+  border-radius: 18px;
+  background: #ffffffa8;
+  border: 1px solid #ffffff;
+  box-shadow: 0 12px 35px #5b24400c;
+  padding: 25px;
+}
+
+.statement {
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 10%, #ff9b6b55, transparent 35%),
+    linear-gradient(125deg, #34203c, #63304e);
+  color: white;
+  padding: 75px 55px;
+  box-shadow: 0 25px 70px #47243a25;
+}
+
+.statement p {
+  color: white;
+}
+
+.contact-section {
+  background:
+    radial-gradient(ellipse at 15% 80%, #ffd2e1aa, transparent 40%),
+    #fff8f5bb;
+}
+
+.contact-panel {
+  border: 1px solid #ffffff;
+  border-radius: 26px;
+  background: #ffffffb8;
+  box-shadow: 0 25px 65px #6a284016;
+  backdrop-filter: blur(20px);
+}
+
+.contact-row {
+  border-bottom: 1px solid #f1dce4;
+  transition: padding .25s ease, color .25s ease;
+}
+
+.contact-row:hover {
+  padding-left: 10px;
+  color: var(--pink);
+}
+
+.inner-hero {
+  background:
+    radial-gradient(circle at 80% 30%, #ffb0c866, transparent 35%),
+    linear-gradient(130deg, #fff0f5, #ffe9df);
+  overflow: hidden;
+}
+
+.inner-hero h1 em {
+  color: var(--pink);
+}
+
+.explore-item {
+  border-bottom: 1px solid #edcdd9;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.explore-symbol {
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f13d83, #ff925f);
+  color: white;
+  box-shadow: 0 16px 32px #ed397744;
+  transform: translateZ(20px);
+}
+
+.explore-item h2 em {
+  color: var(--pink);
+}
+
+.tag-list span {
+  border: 1px solid #f0cbd9;
+  border-radius: 30px;
+  background: #ffffffa0;
+}
+
+.inner-quote {
+  background:
+    radial-gradient(circle at 80% 10%, #ff9b7955, transparent 40%),
+    linear-gradient(125deg, #34203c, #69314f);
+  color: white;
+  padding: 90px 0;
+}
+
+.inner-quote h2 {
+  color: white;
+}
+
+.footer {
+  background: #291b30;
+  color: #ffe8f0;
+}
+
+.footer a:hover {
+  color: #ff9a78;
+}
+
+.whatsapp-float {
+  box-shadow: 0 10px 35px #ed397766;
+  transition: transform .3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-5px) scale(1.08);
+}
+
+.reveal {
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+@media(max-width:700px) {
+  .hero {
+    background:
+      radial-gradient(ellipse at 80% 60%, #803c6866, transparent 45%),
+      linear-gradient(145deg, #24172f, #542541);
+  }
+
+  .statement {
+    padding: 48px 25px;
+  }
+
+  #scene3d {
+    opacity: .65;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #scene3d {
+    display: none;
+  }
+
+  .feature-card,
+  .portrait-frame {
+    transition: none;
+  }
+}
