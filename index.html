@@ -222,6 +222,11 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
 .todo-preview .done{color:#9a8fa8;text-decoration:line-through}
 .todo-preview .done i{background:var(--grad);border-color:transparent;position:relative}
 .todo-preview .done i:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-style:normal}
+.calculator-preview{margin-top:24px;background:#241d33;border-radius:22px;padding:20px;color:#fff}
+.calculator-preview strong{display:block;font-size:34px;text-align:right;margin-bottom:16px}
+.calculator-preview div{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.calculator-preview span{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 4px;text-align:center;font-weight:800;font-size:14px}
+.calculator-preview .pink{background:var(--grad)}
 @media(max-width:900px){
  .cards{grid-template-columns:1fr 1fr}
  .chip-a{left:-8px}.chip-b{right:-8px}
@@ -428,6 +433,28 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
     <p>A practical task manager that lets users add tasks, mark them complete, delete them and clear finished work. Tasks are saved in the browser, so the list is still there when the page is opened again.</p>
     <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span></div>
     <a class="btn" href="projects/todo-list.html">Try Live Project ↗</a>
+   </div>
+  </article>
+  <article class="project reveal">
+   <div class="project-visual">
+    <div class="browser">
+     <div class="browser-bar"><i></i><i></i><i></i><span>calculator</span></div>
+     <div class="browser-body">
+      <small>WEB APP</small>
+      <strong>Simple maths,<br><em>beautifully done.</em></strong>
+      <div class="calculator-preview">
+       <strong>4.55555</strong>
+       <div><span>7</span><span>8</span><span>9</span><span class="pink">÷</span><span>4</span><span>5</span><span>6</span><span class="pink">×</span><span>1</span><span>2</span><span>3</span><span class="pink">+</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="project-copy">
+    <span class="tag">JavaScript App</span>
+    <h3>Calculator App</h3>
+    <p>A clean calculator for everyday maths, with addition, subtraction, multiplication, division and percentage. It follows the correct order of operations and also supports keyboard input.</p>
+    <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span></div>
+    <a class="btn" href="projects/calculator.html">Try Live Project ↗</a>
    </div>
   </article>
   <p class="work-note reveal">More projects are on the way — <em>always moving forward.</em></p>
