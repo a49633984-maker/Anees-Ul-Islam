@@ -149,6 +149,90 @@ footer{background:#191222;color:#bcb1c5;padding:27px 0}
  .footer{justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* PREMIUM 3D HERO EXPERIENCE */
+.hero { perspective: 1400px; overflow: hidden; }
+.visual { perspective: 1200px; transform-style: preserve-3d; }
+.photo-shell {
+  transform: rotateY(-9deg) rotateX(4deg);
+  transform-style: preserve-3d;
+  transition: transform .18s ease-out, box-shadow .3s ease;
+  box-shadow: 0 35px 90px #6d3b7040, 0 0 45px #ff8eaa35;
+  will-change: transform;
+}
+.photo-shell:after {
+  content:""; position:absolute; inset:0; border-radius:18px;
+  background:linear-gradient(125deg,#ffffff65,transparent 35%,transparent 70%,#ffb16f30);
+  pointer-events:none; transform:translateZ(18px);
+}
+.photo-shell img { transform:translateZ(12px); }
+.orb.one { animation:orbFloat 7s ease-in-out infinite; }
+.orb.two { animation:orbFloat 9s ease-in-out infinite reverse; }
+.float-note { animation:orbFloat 5s ease-in-out infinite; }
+@keyframes orbFloat {
+  0%,100% { transform:translate3d(0,0,0); }
+  50% { transform:translate3d(0,-17px,18px); }
+}
+@media(max-width:700px) {
+  .photo-shell { transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .orb.one,.orb.two,.float-note { animation:none; }
+}
+
+/* ELECTRIC BLUE PREMIUM EXPERIENCE */
+.hero {
+  background:
+    radial-gradient(ellipse at 85% 35%, #168bff24, transparent 45%),
+    radial-gradient(ellipse at 15% 85%, #653dff18, transparent 40%);
+}
+.visual {
+  filter: drop-shadow(0 0 28px #168bff35);
+}
+.photo-shell {
+  border: 1px solid #48aaffaa;
+  box-shadow:
+    0 0 12px #168bff70,
+    0 0 35px #168bff55,
+    0 0 75px #4b68ff45,
+    0 30px 80px #101c4b35;
+}
+.photo-shell:before {
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:1px solid #42a5ff88;
+  border-radius:22px;
+  box-shadow:0 0 22px #168bff88, inset 0 0 18px #168bff22;
+  pointer-events:none;
+  transform:translateZ(22px);
+}
+.orb.one {
+  background:linear-gradient(135deg,#00c8ff,#246bff,#a855f7);
+  box-shadow:0 0 25px #168bff,0 0 65px #168bff88;
+}
+.orb.two {
+  background:linear-gradient(135deg,#536dff,#00d5ff);
+  box-shadow:0 0 25px #536dff,0 0 60px #536dff88;
+}
+.float-note {
+  border:1px solid #48aaff88;
+  box-shadow:0 0 20px #168bff45;
+}
+.btn {
+  transition:all .3s ease;
+}
+.btn:hover {
+  box-shadow:0 0 15px #168bff99,0 0 35px #168bff55;
+  transform:translateY(-3px);
+}
+.hero .gradient {
+  text-shadow:0 0 25px #168bff45;
+}
+@media(prefers-reduced-motion:reduce) {
+  .photo-shell,.btn { transition:none; }
+}
+
 </style>
 </head>
 <body>
@@ -277,6 +361,23 @@ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
  menu.textContent='☰';
 }));
 document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+<script>
+(() => {
+ const visual=document.querySelector('.visual');
+ const photo=document.querySelector('.photo-shell');
+ if(!visual || !photo || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+ visual.addEventListener('pointermove', e => {
+   const r=visual.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5;
+   const y=(e.clientY-r.top)/r.height-.5;
+   photo.style.transform=`rotateY(${-9+x*20}deg) rotateX(${4-y*16}deg) translateZ(12px)`;
+ });
+ visual.addEventListener('pointerleave', () => {
+   photo.style.transform='rotateY(-9deg) rotateX(4deg)';
+ });
+})();
 </script>
 </body>
 </html>
