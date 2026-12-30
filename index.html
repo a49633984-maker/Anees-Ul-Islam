@@ -234,6 +234,11 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
  .work .project:nth-of-type(even) .project-visual{order:2}
  .work .project:nth-of-type(even) .project-copy{order:1}
 }
+.weather-preview{margin-top:24px;background:linear-gradient(145deg,#241d33,#4a2440);border-radius:22px;padding:22px;color:#fff}
+.weather-preview small{display:block;color:#ffb3c8;font-weight:800;letter-spacing:1.6px;margin-bottom:8px}
+.weather-preview strong{font-size:52px;line-height:1}
+.weather-preview div{display:flex;gap:9px;margin-top:18px}
+.weather-preview span{flex:1;background:rgba(255,255,255,.1);border-radius:13px;padding:11px 4px;text-align:center;font-size:13px;font-weight:800}
 @media(max-width:900px){
  .cards{grid-template-columns:1fr 1fr}
  .chip-a{left:-8px}.chip-b{right:-8px}
@@ -462,6 +467,29 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
     <p>A clean calculator for everyday maths, with addition, subtraction, multiplication, division and percentage. It follows the correct order of operations and also supports keyboard input.</p>
     <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span></div>
     <a class="btn" href="projects/calculator.html">Try Live Project ↗</a>
+   </div>
+  </article>
+  <article class="project reveal">
+   <div class="project-visual">
+    <div class="browser">
+     <div class="browser-bar"><i></i><i></i><i></i><span>weather-app</span></div>
+     <div class="browser-body">
+      <small>LIVE DATA APP</small>
+      <strong>Weather,<br><em>wherever you are.</em></strong>
+      <div class="weather-preview">
+       <small>PESHAWAR, PAKISTAN</small>
+       <strong>18°C</strong>
+       <div><span>☀️ Clear</span><span>💧 42%</span><span>🌬️ 9 km/h</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="project-copy">
+    <span class="tag">API Project</span>
+    <h3>Weather App</h3>
+    <p>A live weather app that searches any city and shows current temperature, conditions, humidity, wind speed and a five-day forecast using real data from the Open-Meteo API.</p>
+    <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>API</span><span>Live Data</span></div>
+    <a class="btn" href="projects/weather.html">Try Live Project ↗</a>
    </div>
   </article>
   <p class="work-note reveal">More projects are on the way — <em>always moving forward.</em></p>

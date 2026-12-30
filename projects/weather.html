@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App — Anees Ul Islam</title>
+<meta name="description" content="Check live weather for any city with this app built by Anees Ul Islam.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#f04478;--orange:#ff884f;--ink:#241d33;--muted:#756b82;--line:#f1d9df;--grad:linear-gradient(135deg,var(--pink),var(--orange))}
+body{font-family:Arial,sans-serif;background:#fff8f3;color:var(--ink);min-height:100vh;padding:28px 20px}
+.wrap{width:min(100%,760px);margin:auto}
+.intro{text-align:center;margin-bottom:26px}
+.badge{display:inline-block;background:#fff0f4;color:var(--pink);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(40px,9vw,64px);line-height:1.02;margin:18px 0 12px}
+h1 em{color:var(--pink);font-style:italic}
+.intro p{color:var(--muted);line-height:1.7}
+.search{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:0 24px 60px rgba(110,45,90,.12)}
+#cityInput{flex:1;min-width:0;border:0;outline:0;background:#fff8f3;border-radius:16px;padding:17px;font-size:16px;color:var(--ink)}
+button{border:0;cursor:pointer;font-weight:800}
+#searchBtn{background:var(--grad);color:#fff;border-radius:16px;padding:0 26px;font-size:16px}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 24px}
+.quick button{background:#fff;border:1px solid var(--line);color:#443a52;border-radius:999px;padding:10px 16px}
+#message{min-height:24px;text-align:center;color:var(--pink);font-weight:800;margin-bottom:14px}
+.card{background:linear-gradient(145deg,#241d33,#4a2440);color:#fff;border-radius:34px;padding:34px;box-shadow:0 30px 80px rgba(36,29,51,.28)}
+.place{color:#ffb3c8;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;font-size:13px}
+.temp-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:16px 0}
+#temperature{font-size:clamp(72px,18vw,118px);line-height:.95;font-weight:800}
+#condition{font-size:24px;font-weight:800;text-align:right}
+#updated{color:#d8ccdc;margin-top:8px;text-align:right}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.detail{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px}
+.detail small{display:block;color:#ffb3c8;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+.detail strong{font-size:22px}
+.forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.day{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 10px;text-align:center}
+.day small{display:block;color:var(--muted);font-weight:800;margin-bottom:10px}
+.day .icon{font-size:28px;margin-bottom:10px}
+.day strong{display:block}
+.day span{color:var(--muted);font-size:14px}
+.credit{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+.back{display:block;text-align:center;margin-top:22px;color:var(--muted);font-weight:700;text-decoration:none}
+@media(max-width:620px){.search{flex-direction:column}#searchBtn{padding:17px}.card{padding:26px 22px}.temp-row{align-items:flex-start;flex-direction:column}#condition,#updated{text-align:left}.details{grid-template-columns:1fr}.forecast{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="intro">
+<span class="badge">Built by Anees Ul Islam</span>
+<h1>Weather, <em>wherever you are.</em></h1>
+<p>Search any city and see live weather conditions and the coming days.</p>
+</section>
+<form class="search" id="searchForm">
+<input id="cityInput" type="text" placeholder="Enter a city, for example Peshawar" autocomplete="off">
+<button id="searchBtn" type="submit">Search</button>
+</form>
+<div class="quick">
+<button type="button" data-city="Peshawar">Peshawar</button>
+<button type="button" data-city="Abbottabad">Abbottabad</button>
+<button type="button" data-city="Islamabad">Islamabad</button>
+<button type="button" data-city="Lahore">Lahore</button>
+<button type="button" data-city="Karachi">Karachi</button>
+</div>
+<div id="message">Loading weather...</div>
+<section class="card">
+<div class="place" id="place">—</div>
+<div class="temp-row">
+<div id="temperature">--°</div>
+<div>
+<div id="condition">Loading</div>
+<div id="updated"></div>
+</div>
+</div>
+<div class="details">
+<div class="detail"><small>Feels like</small><strong id="feelsLike">--°</strong></div>
+<div class="detail"><small>Humidity</small><strong id="humidity">--%</strong></div>
+<div class="detail"><small>Wind</small><strong id="wind">-- km/h</strong></div>
+</div>
+</section>
+<section class="forecast" id="forecast"></section>
+<p class="credit">Weather data by Open-Meteo</p>
+<a class="back" href="../index.html">← Back to Portfolio</a>
+</main>
+<script>
+const form = document.getElementById('searchForm');
+const cityInput = document.getElementById('cityInput');
+const message = document.getElementById('message');
+
+const weatherInfo = {
+  0: ['Clear sky', '☀️'],
+  1: ['Mainly clear', '🌤️'],
+  2: ['Partly cloudy', '⛅'],
+  3: ['Cloudy', '☁️'],
+  45: ['Foggy', '🌫️'],
+  48: ['Foggy', '🌫️'],
+  51: ['Light drizzle', '🌦️'],
+  53: ['Drizzle', '🌦️'],
+  55: ['Drizzle', '🌦️'],
+  61: ['Light rain', '🌧️'],
+  63: ['Rain', '🌧️'],
+  65: ['Heavy rain', '🌧️'],
+  71: ['Light snow', '🌨️'],
+  73: ['Snow', '❄️'],
+  75: ['Heavy snow', '❄️'],
+  80: ['Rain showers', '🌦️'],
+  81: ['Rain showers', '🌧️'],
+  82: ['Heavy showers', '⛈️'],
+  95: ['Thunderstorm', '⛈️'],
+  96: ['Thunderstorm', '⛈️'],
+  99: ['Thunderstorm', '⛈️']
+};
+
+function info(code) {
+  return weatherInfo[code] || ['Weather', '🌡️'];
+}
+
+async function loadWeather(city) {
+  message.textContent = 'Loading weather for ' + city + '...';
+
+  try {
+    const geoUrl = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
+      encodeURIComponent(city) + '&count=1&language=en&format=json';
+    const geoResponse = await fetch(geoUrl);
+    if (!geoResponse.ok) throw new Error('Search failed');
+
+    const geoData = await geoResponse.json();
+    if (!geoData.results || geoData.results.length === 0) {
+      message.textContent = 'City not found. Please check the spelling.';
+      return;
+    }
+
+    const place = geoData.results[0];
+    const weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + place.latitude +
+      '&longitude=' + place.longitude +
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+      '&timezone=auto&forecast_days=6';
+
+    const weatherResponse = await fetch(weatherUrl);
+    if (!weatherResponse.ok) throw new Error('Weather failed');
+    const data = await weatherResponse.json();
+    const current = data.current;
+    const condition = info(current.weather_code);
+
+    document.getElementById('place').textContent =
+      place.name + (place.admin1 ? ', ' + place.admin1 : '') + ', ' + place.country;
+    document.getElementById('temperature').textContent =
+      Math.round(current.temperature_2m) + '°C';
+    document.getElementById('condition').textContent =
+      condition[1] + ' ' + condition[0];
+    document.getElementById('updated').textContent =
+      'Local time: ' + current.time.replace('T', ' ');
+    document.getElementById('feelsLike').textContent =
+      Math.round(current.apparent_temperature) + '°C';
+    document.getElementById('humidity').textContent =
+      Math.round(current.relative_humidity_2m) + '%';
+    document.getElementById('wind').textContent =
+      Math.round(current.wind_speed_10m) + ' km/h';
+
+    const forecast = document.getElementById('forecast');
+    forecast.innerHTML = '';
+
+    for (let i = 1; i < data.daily.time.length; i++) {
+      const date = new Date(data.daily.time[i] + 'T12:00:00');
+      const dayInfo = info(data.daily.weather_code[i]);
+      const card = document.createElement('div');
+      card.className = 'day';
+      card.innerHTML =
+        '<small>' + date.toLocaleDateString('en-GB', { weekday: 'short' }) + '</small>' +
+        '<div class="icon">' + dayInfo[1] + '</div>' +
+        '<strong>' + Math.round(data.daily.temperature_2m_max[i]) + '°</strong>' +
+        '<span>' + Math.round(data.daily.temperature_2m_min[i]) + '°</span>';
+      forecast.appendChild(card);
+    }
+
+    message.textContent = '';
+    cityInput.value = place.name;
+  } catch (error) {
+    message.textContent = 'Could not load weather. Please check your internet and try again.';
+  }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const city = cityInput.value.trim();
+  if (city) loadWeather(city);
+});
+
+document.querySelectorAll('[data-city]').forEach(button => {
+  button.addEventListener('click', () => loadWeather(button.dataset.city));
+});
+
+loadWeather('Peshawar');
+</script>
+</body>
+</html>
