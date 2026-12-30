@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Dashboard — Anees Ul Islam</title>
+<meta name="description" content="A personal dashboard with live time, weather, tasks and projects, built by Anees Ul Islam.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#f04478;--orange:#ff884f;--ink:#241d33;--muted:#756b82;--line:#f1d9df;--grad:linear-gradient(135deg,var(--pink),var(--orange))}
+body{font-family:Arial,sans-serif;background:#fff8f3;color:var(--ink);min-height:100vh;padding:28px 20px}
+.wrap{width:min(100%,980px);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.badge{display:inline-block;background:#fff0f4;color:var(--pink);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(40px,8vw,68px);line-height:1.02;margin-top:16px}
+h1 em{color:var(--pink);font-style:italic}
+#dateLine{color:var(--muted);font-weight:700;margin-top:12px}
+.clock{text-align:right}
+#time{font-size:clamp(42px,8vw,68px);font-weight:800;line-height:1}
+#seconds{color:var(--pink);font-weight:800;margin-top:8px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:30px;padding:28px;box-shadow:0 24px 60px rgba(110,45,90,.1)}
+.card h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin-bottom:18px}
+.weather-card{background:linear-gradient(145deg,#241d33,#4a2440);color:#fff;border:0}
+.weather-card h2{color:#ffb3c8}
+#weatherPlace{font-weight:800;letter-spacing:1.2px;text-transform:uppercase;font-size:13px;color:#ffb3c8}
+#weatherTemp{font-size:clamp(64px,13vw,96px);font-weight:800;line-height:1;margin:14px 0}
+#weatherCondition{font-size:22px;font-weight:800}
+#weatherDetails{color:#d8ccdc;margin-top:12px;line-height:1.7}
+#quote{font-family:Georgia,serif;font-style:italic;font-size:clamp(24px,5vw,34px);line-height:1.35}
+#quoteAuthor{color:var(--muted);font-weight:700;margin-top:16px}
+.task-row{display:flex;gap:10px;margin-bottom:16px}
+#taskInput{flex:1;min-width:0;border:1px solid var(--line);background:#fff8f3;border-radius:16px;padding:15px;font-size:15px;outline:0;color:var(--ink)}
+button{border:0;cursor:pointer;font-weight:800}
+#addTask{background:var(--grad);color:#fff;border-radius:16px;padding:0 20px}
+#taskList{list-style:none;display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:12px;background:#fff8f3;border:1px solid var(--line);border-radius:16px;padding:14px}
+.task input{width:20px;height:20px;accent-color:var(--pink);flex:none}
+.task span{flex:1;word-break:break-word}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.delete{background:#fff0f4;color:var(--pink);border-radius:10px;padding:8px 11px}
+.empty{color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:16px;padding:22px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.links a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 12px;text-align:center;text-decoration:none;color:var(--ink);font-weight:800}
+.links a span{display:block;font-size:26px;margin-bottom:9px}
+.back{display:block;text-align:center;margin-top:24px;color:var(--muted);font-weight:700;text-decoration:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.clock{text-align:left}.links{grid-template-columns:repeat(2,1fr)}.card{padding:24px 20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="top">
+<div>
+<span class="badge">Personal Dashboard</span>
+<h1 id="greeting">Hello, <em>Anees.</em></h1>
+<p id="dateLine">Loading date...</p>
+</div>
+<div class="clock">
+<div id="time">--:--</div>
+<div id="seconds">-- seconds</div>
+</div>
+</section>
+<section class="grid">
+<article class="card weather-card">
+<h2>Live Weather</h2>
+<div id="weatherPlace">Peshawar, Pakistan</div>
+<div id="weatherTemp">--°C</div>
+<div id="weatherCondition">Loading weather...</div>
+<p id="weatherDetails"></p>
+</article>
+<article class="card">
+<h2>Thought of the Day</h2>
+<p id="quote">Loading...</p>
+<p id="quoteAuthor"></p>
+</article>
+<article class="card">
+<h2>Today's Tasks</h2>
+<div class="task-row">
+<input id="taskInput" type="text" placeholder="Add a task for today..." maxlength="100">
+<button id="addTask" type="button">Add</button>
+</div>
+<ul id="taskList"></ul>
+</article>
+<article class="card">
+<h2>My Projects</h2>
+<div class="links" style="margin-top:0;grid-template-columns:repeat(2,1fr)">
+<a href="weather.html"><span>🌤️</span>Weather</a>
+<a href="calculator.html"><span>🧮</span>Calculator</a>
+<a href="todo-list.html"><span>✅</span>To-Do List</a>
+<a href="password-generator.html"><span>🔐</span>Passwords</a>
+</div>
+</article>
+</section>
+<a class="back" href="../index.html">← Back to Portfolio</a>
+</main>
+<script>
+const greeting = document.getElementById('greeting');
+const dateLine = document.getElementById('dateLine');
+const timeBox = document.getElementById('time');
+const secondsBox = document.getElementById('seconds');
+
+function updateClock() {
+  const now = new Date();
+  const hour = now.getHours();
+
+  let hello = 'Good evening';
+  if (hour >= 5 && hour < 12) hello = 'Good morning';
+  else if (hour >= 12 && hour < 17) hello = 'Good afternoon';
+  else if (hour >= 21 || hour < 5) hello = 'Good night';
+
+  greeting.innerHTML = hello + ', <em>Anees.</em>';
+  dateLine.textContent = now.toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  timeBox.textContent = now.toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+  secondsBox.textContent = String(now.getSeconds()).padStart(2, '0') + ' seconds';
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+const quotes = [
+  ['Small steps every day build a strong future.', 'Keep moving forward'],
+  ['You do not need to be perfect. You need to be consistent.', 'Daily reminder'],
+  ['Every project you finish makes the next one easier.', 'Build and learn'],
+  ['Your future is created by what you do today.', 'Stay focused'],
+  ['Learning slowly is still learning. Do not stop.', 'Be patient'],
+  ['Make it work first. Make it beautiful next.', 'Builder mindset'],
+  ['One honest effort today is better than ten plans tomorrow.', 'Start now']
+];
+
+const today = new Date();
+const dayNumber = Math.floor(
+  (today - new Date(today.getFullYear(), 0, 0)) / 86400000
+);
+const quote = quotes[dayNumber % quotes.length];
+
+document.getElementById('quote').textContent = '“' + quote[0] + '”';
+document.getElementById('quoteAuthor').textContent = '— ' + quote[1];
+</script>
+<script>
+const weatherInfo = {
+  0: '☀️ Clear sky',
+  1: '🌤️ Mainly clear',
+  2: '⛅ Partly cloudy',
+  3: '☁️ Cloudy',
+  45: '🌫️ Foggy',
+  48: '🌫️ Foggy',
+  51: '🌦️ Light drizzle',
+  53: '🌦️ Drizzle',
+  55: '🌦️ Drizzle',
+  61: '🌧️ Light rain',
+  63: '🌧️ Rain',
+  65: '🌧️ Heavy rain',
+  71: '🌨️ Light snow',
+  73: '❄️ Snow',
+  75: '❄️ Heavy snow',
+  80: '🌦️ Rain showers',
+  81: '🌧️ Rain showers',
+  82: '⛈️ Heavy showers',
+  95: '⛈️ Thunderstorm',
+  96: '⛈️ Thunderstorm',
+  99: '⛈️ Thunderstorm'
+};
+
+async function loadDashboardWeather() {
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=34.0151&longitude=71.5249' +
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+      '&timezone=auto';
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Weather failed');
+
+    const data = await response.json();
+    const current = data.current;
+
+    document.getElementById('weatherTemp').textContent =
+      Math.round(current.temperature_2m) + '°C';
+    document.getElementById('weatherCondition').textContent =
+      weatherInfo[current.weather_code] || '🌡️ Weather';
+    document.getElementById('weatherDetails').textContent =
+      'Feels like ' + Math.round(current.apparent_temperature) + '°C' +
+      ' · Humidity ' + Math.round(current.relative_humidity_2m) + '%' +
+      ' · Wind ' + Math.round(current.wind_speed_10m) + ' km/h';
+  } catch (error) {
+    document.getElementById('weatherCondition').textContent =
+      'Weather could not load';
+    document.getElementById('weatherDetails').textContent =
+      'Please check your internet connection.';
+  }
+}
+
+loadDashboardWeather();
+
+const taskInput = document.getElementById('taskInput');
+const addTaskBtn = document.getElementById('addTask');
+const taskList = document.getElementById('taskList');
+let tasks = JSON.parse(localStorage.getItem('aneesTodoTasks') || '[]');
+
+function saveTasks() {
+  localStorage.setItem('aneesTodoTasks', JSON.stringify(tasks));
+}
+
+function renderTasks() {
+  taskList.innerHTML = '';
+
+  if (tasks.length === 0) {
+    const empty = document.createElement('li');
+    empty.className = 'empty';
+    empty.textContent = 'No tasks yet. Add one above.';
+    taskList.appendChild(empty);
+    return;
+  }
+
+  tasks.slice(0, 6).forEach((task, index) => {
+    const item = document.createElement('li');
+    item.className = 'task' + (task.done ? ' done' : '');
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = task.done;
+    checkbox.addEventListener('change', () => {
+      tasks[index].done = checkbox.checked;
+      saveTasks();
+      renderTasks();
+    });
+
+    const text = document.createElement('span');
+    text.textContent = task.text;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete';
+    deleteBtn.type = 'button';
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.addEventListener('click', () => {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    });
+
+    item.append(checkbox, text, deleteBtn);
+    taskList.appendChild(item);
+  });
+}
+
+function addTask() {
+  const text = taskInput.value.trim();
+  if (!text) {
+    taskInput.focus();
+    return;
+  }
+  tasks.unshift({ text: text, done: false });
+  taskInput.value = '';
+  saveTasks();
+  renderTasks();
+  taskInput.focus();
+}
+
+addTaskBtn.addEventListener('click', addTask);
+taskInput.addEventListener('keydown', event => {
+  if (event.key === 'Enter') addTask();
+});
+
+renderTasks();
+</script>
+</body>
+</html>

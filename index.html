@@ -244,6 +244,11 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
 .work-stat strong{display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:1;color:var(--pink);margin-bottom:8px}
 .work-stat span{font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#756b82}
 @media(max-width:620px){.work-stats{gap:10px}.work-stat{padding:18px 8px;border-radius:19px}.work-stat strong{font-size:32px}.work-stat span{font-size:10px;letter-spacing:1.2px}}
+.dashboard-preview{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dashboard-preview div{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;font-weight:800;color:#443a52}
+.dashboard-preview small{display:block;color:var(--pink);letter-spacing:1.4px;text-transform:uppercase;margin-bottom:7px}
+.dashboard-preview .dark{background:linear-gradient(145deg,#241d33,#4a2440);color:#fff;border:0}
+.dashboard-preview .dark small{color:#ffb3c8}
 @media(max-width:900px){
  .cards{grid-template-columns:1fr 1fr}
  .chip-a{left:-8px}.chip-b{right:-8px}
@@ -391,9 +396,9 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
    <p class="section-desc">Real projects from my learning journey. This collection will grow as I build more.</p>
   </div>
   <div class="work-stats reveal">
-   <div class="work-stat"><strong>05</strong><span>Projects</span></div>
-   <div class="work-stat"><strong>04</strong><span>Live Tools</span></div>
-   <div class="work-stat"><strong>01</strong><span>API App</span></div>
+   <div class="work-stat"><strong>06</strong><span>Projects</span></div>
+   <div class="work-stat"><strong>05</strong><span>Live Tools</span></div>
+   <div class="work-stat"><strong>02</strong><span>API Apps</span></div>
   </div>
 
   <article class="project reveal">
@@ -501,6 +506,30 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
     <p>A live weather app that searches any city and shows current temperature, conditions, humidity, wind speed and a five-day forecast using real data from the Open-Meteo API.</p>
     <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>API</span><span>Live Data</span></div>
     <a class="btn" href="projects/weather.html">Try Live Project ↗</a>
+   </div>
+  </article>
+  <article class="project reveal">
+   <div class="project-visual">
+    <div class="browser">
+     <div class="browser-bar"><i></i><i></i><i></i><span>personal-dashboard</span></div>
+     <div class="browser-body">
+      <small>FEATURED APP</small>
+      <strong>Your day,<br><em>at a glance.</em></strong>
+      <div class="dashboard-preview">
+       <div class="dark"><small>Weather</small>18°C · Clear</div>
+       <div><small>Time</small>Live clock</div>
+       <div><small>Tasks</small>Saved daily</div>
+       <div><small>Projects</small>Quick links</div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="project-copy">
+    <span class="tag">Featured Project</span>
+    <h3>Personal Dashboard</h3>
+    <p>A personal dashboard that brings together a live clock, daily greeting, live weather, saved tasks, a thought of the day and quick links to my other projects in one place.</p>
+    <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>API</span><span>localStorage</span></div>
+    <a class="btn" href="projects/dashboard.html">Try Live Project ↗</a>
    </div>
   </article>
   <p class="work-note reveal">More projects are on the way — <em>always moving forward.</em></p>
