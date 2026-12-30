@@ -641,3 +641,93 @@ body {
     transition: none;
   }
 }
+
+/* TRUE THREE DIMENSIONAL EXPERIENCE */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+#scene3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+
+.hero-grid,
+.scroll-cue {
+  position: relative;
+  z-index: 2;
+}
+
+.hero:before {
+  z-index: 0;
+}
+
+.portrait-area {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.portrait-frame {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.portrait-inner img {
+  transform: translateZ(30px);
+}
+
+.portrait-caption {
+  transform: translateZ(45px);
+}
+
+.feature-grid {
+  perspective: 1400px;
+}
+
+.feature-card,
+.value {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.feature-card h3,
+.feature-card p,
+.feature-icon,
+.feature-no {
+  transform: translateZ(24px);
+}
+
+.feature-icon {
+  box-shadow:
+    0 12px 20px #ed397744,
+    inset 0 1px 3px #ffffffaa;
+}
+
+.value:hover {
+  box-shadow: 0 25px 55px #ed397733;
+}
+
+.contact-panel {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 30px 80px #5a234322,
+    inset 0 1px 2px white;
+}
+
+@media(max-width:700px) {
+  #scene3d {
+    opacity: .8;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #scene3d {
+    display: none;
+  }
+}
