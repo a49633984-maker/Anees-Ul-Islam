@@ -318,6 +318,10 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
 .faq-item{background:#fff;border:1px solid #f0dbe4;border-radius:22px;padding:22px 26px;margin:14px 0}
 .faq-item summary{font-weight:900;cursor:pointer;font-size:18px}
 .faq-item p{color:#6d5560;line-height:1.75;margin:14px 0 0}
+.pay-box{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:18px;margin-top:18px;text-align:left}
+.pay-box b{display:block;margin-bottom:6px}
+.pay-box span{display:block;opacity:.92;line-height:1.7}
+.copy-btn{margin-top:12px;width:100%;border:0;background:#fff;color:#e73568;font-weight:900;padding:13px;border-radius:999px;cursor:pointer}
 </style>
 <meta property="og:site_name" content="Anees Ul Islam">
 <meta name="application-name" content="Anees Ul Islam">
@@ -653,7 +657,13 @@ footer{background:#180f22;color:#bcb1c5;padding:34px 0}
       <p>Price depends on your business and the features you need. Message us for details.</p>
       <a class="biz-btn" href="https://wa.me/923400480263?text=Assalamualaikum%20Anees%2C%20I%20want%20a%20website%20for%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">Ask Price on WhatsApp ↗</a>
       <div class="biz-note">Domain charges, if required, are separate.</div>
-    </div>
+      <div class="pay-box">
+<b>💳 Payment</b>
+<span>Easypaisa / JazzCash: <b style="display:inline">0340 0480263</b></span>
+<button class="copy-btn" onclick="payApp('pk.com.telenor.phoenix',this)">Pay with Easypaisa</button>
+<button class="copy-btn" onclick="payApp('com.techlogix.mobilinkcustomer',this)">Pay with JazzCash</button>
+</div>
+</div>
   </div>
 </section>
 <section class="faq" id="faq">
@@ -743,6 +753,16 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
  });
  arch.addEventListener('pointerleave',()=>{arch.style.transform='';});
 })();
+</script>
+<script>
+function payApp(pkg,btn){
+ navigator.clipboard.writeText('03400480263').catch(()=>{});
+ btn.textContent='✅ Number copied, opening app...';
+ setTimeout(()=>{
+  window.location.href='intent://#Intent;package='+pkg+';scheme=app;end';
+ },600);
+ setTimeout(()=>{btn.textContent=pkg.includes('telenor')?'Pay with Easypaisa':'Pay with JazzCash'},3000);
+}
 </script>
 </body>
 </html>
