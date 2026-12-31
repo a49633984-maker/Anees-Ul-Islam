@@ -795,6 +795,24 @@ function payApp(pkg,btn){
 }
 </script>
 
-<a href="https://wa.me/923400480263?text=Assalamualaikum,%20I%20want%20a%20website%20for%20my%20shop" aria-label="Chat on WhatsApp" style="position:fixed;right:16px;bottom:16px;z-index:60;background:#25d366;color:#fff;font-family:Manrope,sans-serif;font-weight:800;font-size:15px;padding:14px 20px;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.25);text-decoration:none">💬 Chat</a>
+
+<style>
+.float-chat{position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;
+padding:10px 22px 10px 10px;border-radius:99px;text-decoration:none;color:#fff;
+font-family:Manrope,sans-serif;font-weight:800;font-size:16px;letter-spacing:.02em;
+background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 28%,#2563eb 72%,#1e40af 100%);
+border:1px solid rgba(255,255,255,.55);
+box-shadow:0 18px 34px rgba(37,99,235,.45),0 6px 0 #1e3a8a,0 10px 18px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.75),inset 0 -6px 12px rgba(30,58,138,.55);
+animation:floaty 2.6s ease-in-out infinite}
+.float-chat::after{content:"";position:absolute;inset:3px 3px 52% 3px;border-radius:99px;
+background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.float-chat .fc-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+background:radial-gradient(circle at 32% 28%,#ffffff,#dbeafe 55%,#93c5fd);
+box-shadow:inset 0 -3px 6px rgba(37,99,235,.35),0 3px 7px rgba(0,0,0,.25)}
+.float-chat:active{transform:translateY(4px);box-shadow:0 10px 22px rgba(37,99,235,.45),0 2px 0 #1e3a8a,inset 0 2px 3px rgba(255,255,255,.7)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+<a class="float-chat" href="https://wa.me/923400480263?text=Assalamualaikum,%20I%20want%20a%20website%20for%20my%20shop" aria-label="Chat on WhatsApp"><span class="fc-icon">💬</span>Chat</a>
+
 </body>
 </html>
