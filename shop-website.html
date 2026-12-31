@@ -434,9 +434,9 @@ if ("serviceWorker" in navigator) {
 </script>
 
 <style>
-#askBtn{position:fixed;right:22px;bottom:96px;z-index:61;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.6);cursor:pointer;font-size:24px;color:#fff;background:linear-gradient(180deg,#c084fc,#7c3aed 60%,#5b21b6);box-shadow:0 14px 28px rgba(124,58,237,.42),0 5px 0 #4c1d95,inset 0 2px 3px rgba(255,255,255,.7)}
+#askBtn{position:fixed;right:22px;bottom:96px;z-index:9998;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.6);cursor:pointer;font-size:24px;color:#fff;background:linear-gradient(180deg,#c084fc,#7c3aed 60%,#5b21b6);box-shadow:0 14px 28px rgba(124,58,237,.42),0 5px 0 #4c1d95,inset 0 2px 3px rgba(255,255,255,.7)}
 #askBtn:active{transform:translateY(3px)}
-#askBox{display:none;position:fixed;right:14px;bottom:160px;z-index:62;width:min(350px,calc(100vw - 28px));background:#fff;border:1px solid #f0e0e6;border-radius:22px;box-shadow:0 30px 70px rgba(60,25,60,.30);overflow:hidden;font-family:'DM Sans',sans-serif}
+#askBox{display:none;position:fixed;right:14px;bottom:160px;z-index:9999;width:min(350px,calc(100vw - 28px));background:#fff;border:1px solid #f0e0e6;border-radius:22px;box-shadow:0 30px 70px rgba(60,25,60,.30);overflow:hidden;font-family:'DM Sans',sans-serif}
 #askHead{background:linear-gradient(100deg,#7c3aed,#f04478);color:#fff;padding:15px 18px;font-family:Manrope,sans-serif;font-weight:800}
 #askHead small{display:block;font-weight:600;opacity:.9;font-size:12px}
 #askMsgs{height:270px;overflow-y:auto;padding:14px;background:#fff8f3}
@@ -553,7 +553,7 @@ document.getElementById('askBtn').addEventListener('click',function(){
  var show=box.style.display!=='block';
  box.style.display=show?'block':'none';
  if(show&&!opened){opened=true;add('Assalamualaikum! 👋\nMain aap ki madad ke liye hoon. Neeche wala koi sawal dabayein ya khud likhein.',false);}
- if(show)input.focus();
+
 });
 document.querySelectorAll('#askQuick button').forEach(function(b){
  b.addEventListener('click',function(){ask(b.textContent);});
