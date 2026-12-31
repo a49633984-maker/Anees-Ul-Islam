@@ -61,7 +61,15 @@ h2{font-family:Manrope;font-size:clamp(24px,4vw,34px);margin-bottom:8px}
 footer{text-align:center;color:var(--muted);padding:26px 0 40px;font-size:14px}
 
 .builder{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-@media(max-width:760px){.builder{grid-template-columns:1fr}}
+@media(max-width:760px){
+.builder{display:flex;flex-direction:column}
+.phone{order:-1;position:sticky;top:118px;z-index:5;padding:10px;border-radius:24px}
+.pv-head{padding:16px 14px}
+.pv-head h3{font-size:20px}
+.pv-item{padding:10px 14px;margin-top:10px}
+.pv-btn{padding:10px;margin-top:10px}
+.pv-note{display:none}
+}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-family:Manrope;margin-bottom:6px;font-size:14px}
 .field input,.field select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:14px;font:inherit;background:#fff}
