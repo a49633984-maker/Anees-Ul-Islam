@@ -268,6 +268,36 @@ draw();
 <a class="btn" href="https://wa.me/923400480263?text=Assalamualaikum,%20I%20want%20a%20website%20for%20my%20shop">Message on WhatsApp ↗</a>
 </div></div>
 
+
+<section class="container">
+<div class="card" style="text-align:center">
+<h3 style="font-size:22px">Know a shop owner?</h3>
+<p>Send this page to him. He can build his shop demo free and see the price.</p>
+<p style="direction:rtl;font-size:16px;margin-top:6px">کسی دکان دار کو جانتے ہیں؟ یہ صفحہ اسے بھیج دیں۔</p>
+<div class="actions">
+<button class="btn" id="shareBtn" type="button">Share This Page ↗</button>
+<button class="btn btn-outline" id="copyBtn" type="button">Copy Link</button>
+</div>
+<p id="copyMsg" style="color:#0e9f6e;font-weight:700;margin-top:12px"></p>
+</div>
+</section>
+<script>
+(function(){
+var url='https://a49633984-maker.github.io/Anees-Ul-Islam/shop-website.html';
+var text='Shop website in Pakistan, Rs 3,000 se shuru. Apni dukaan ka demo free bana kar dekho:';
+document.getElementById('shareBtn').addEventListener('click',function(){
+ if(navigator.share){navigator.share({title:'Shop Website in Pakistan',text:text,url:url}).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank');}
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+ var msg=document.getElementById('copyMsg');
+ function done(){msg.textContent='Link copy ho gaya ✓';}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(done);}
+ else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done();}
+});
+})();
+</script>
+
 <footer>© Anees Ul Islam · Website Developer in Abbottabad, Pakistan · <a href="index.html">Home</a></footer>
 
 
