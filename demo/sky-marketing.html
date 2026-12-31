@@ -35,6 +35,13 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 .cat-btn.active{background:#e0447c;color:#fff;border-color:#e0447c}
 .old{color:#a58a97;text-decoration:line-through;font-size:16px;margin-left:8px}
 .badge{display:inline-block;background:#ffe3ee;color:#d81b60;font-weight:900;font-size:13px;padding:5px 10px;border-radius:999px;margin-left:8px}
+.modal{position:fixed;inset:0;background:rgba(43,18,32,.55);display:none;place-items:center;z-index:30;padding:18px}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:30px;max-width:520px;width:100%;padding:36px;text-align:center;position:relative}
+.modal-icon{font-size:90px}
+.modal-box h2{font-size:32px;margin:12px 0}
+.modal-box p{color:#6d5560;line-height:1.75}
+.modal-close{position:absolute;top:16px;right:16px;border:0;background:#ffeef6;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -84,6 +91,16 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 <article class="card"><div class="icon">⭐⭐⭐⭐⭐</div><p>"Original products at good prices. Highly recommended."</p><b>— Maryam, Islamabad</b></article>
 </div>
 </section>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal()">×</button>
+<div class="modal-icon" id="mIcon"></div>
+<h2 id="mName"></h2>
+<p id="mDesc"></p>
+<p>✅ Original product &nbsp; 🚚 Fast delivery &nbsp; 💵 Cash on Delivery</p>
+<div class="price" id="mPrice"></div>
+<button class="add" id="mAdd">Add to Cart +</button>
+</div></div>
 <footer><b>SKY MARKETING</b><br>Demo online shop created by Anees Ul Islam</footer>
 <script>
 const products=[
@@ -106,6 +123,7 @@ function render(list){
  <h3>${p.name}</h3><p>${p.desc}</p>
  <div class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span><span class="badge">${Math.round((1-p.price/p.old)*100)}% OFF</span>`:''}</div>
  <button class="add" onclick="add(${p.id})">Add to Cart +</button>
+ <button class="add" style="background:#fff;color:#d81b60;border:1px solid #f3c6da" onclick="openProduct(${p.id})">View Details</button>
  </article>`).join('')||'<p>No product found.</p>';
 }
 render(products);
@@ -144,6 +162,18 @@ function filterCat(cat,btn){
  btn.classList.add('active');
  render(cat==='all'?products:products.filter(p=>p.cat===cat));
 }
+</script>
+<script>
+function openProduct(id){
+ const p=products.find(x=>x.id===id);
+ document.getElementById('mIcon').textContent=p.icon;
+ document.getElementById('mName').textContent=p.name;
+ document.getElementById('mDesc').textContent=p.desc+' Perfect for daily use and suitable for all skin types.';
+ document.getElementById('mPrice').innerHTML=money(p.price)+(p.old?' <span class="old">'+money(p.old)+'</span>':'');
+ document.getElementById('mAdd').onclick=()=>{closeModal();add(id)};
+ document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
 </script>
 </body>
 </html>
