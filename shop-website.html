@@ -473,28 +473,172 @@ function add(text,me){
 }
 function answer(q){
  q=' '+q.toLowerCase()+' ';
- function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false;}
- if(has('salam','assalam','hello','hi ','hey'))
-  return 'Wa alaikum assalam! Main Anees ki website ka madadgar hoon.\nAap price, domain ya demo ke baare mein pooch sakte hain.';
- if(has('price','qeemat','قیمت','kitne','cost','pais','charges','rate'))
-  return 'Price ye hai:\n\n🏪 Shop Website: Rs 3,000 – 5,000\n🌐 Shop + Domain: Rs 5,000 – 8,000\n⭐ Big Shop: Rs 8,000 – 16,000\n\nPehle saal ka domain isi mein shamil hai. Asal price aap ki cheezon par hai, kaam se pehle bata di jayegi.';
- if(has('domain','ڈومین','.com','naam wala'))
-  return 'Domain aap ki dukaan ka apna naam hota hai, jaise yourshop.com\n\nBina domain ke bhi website chalti hai aur muft rehti hai. Domain se dukaan zyada professional lagti hai.\n\nPehle saal ka kharcha price mein shamil hai, us ke baad har saal dukaan dar ka hota hai.';
- if(has('din','time','kitni dair','kab','ready','jaldi'))
-  return 'Aam tor par chand din lagte hain.\n\nAap ko sirf dukaan ka naam, cheezon ki tasveerein aur qeematein bhejni hain. Baaki kaam Anees karega.';
- if(has('demo','misal','example','dikha','sample'))
-  return 'Do demo bane hue hain:\n\n💄 Sky Marketing (cosmetics)\n🍰 Noor Bakery\n\nIsi page par neeche "Try it" wale hisse mein aap apni dukaan ka demo khud bhi bana kar dekh sakte hain.';
- if(has('order','آرڈر','customer','gahak','buy','kharid'))
-  return 'Har cheez ke neeche order wala button hota hai.\n\nGahak dabata hai to '+WA+' khul jata hai aur order pehle se likha hota hai. Gahak sirf send dabata hai, order seedha aap ke number par aa jata hai.';
- if(has('payment','easypaisa','jazzcash','pay','ادائیگی'))
-  return 'Gahak Easypaisa ya JazzCash se paise bhej sakta hai, ya cheez milne par naqad de sakta hai. Ye aap ki marzi hai.';
- if(has('kahan','location','abbottabad','city','sheher','pakistan'))
-  return 'Anees Abbottabad mein hai, lekin website poore Pakistan ki dukaanon ke liye banti hai. Saara kaam '+WA+' par ho jata hai, aane jaane ki zaroorat nahi.';
- if(has('change','badal','update','nayi cheez','edit'))
-  return 'Pehla mahina chhoti tabdeeliyan muft hain, jaise qeemat badalna ya nayi cheez lagana.\n\nUs ke baad har baar ke Rs 500 hain. Big Shop mein do mahine muft hain.';
- if(has('shukria','thanks','thank'))
-  return 'Khush amdeed! Agar dukaan ki website banwani ho to neeche neelay Chat wale button se Anees ko message kar dein.';
- return 'Ye sawal main samajh nahi saka.\n\nAap price, domain, demo ya order ke baare mein pooch sakte hain.\n\nYa seedha Anees se baat kar lein, neeche neela Chat wala button hai.';
+ var rules=[
+ [['naam kya','name kya','your name','aap ka naam','تمہارا نام','آپ کا نام'],
+  'Mera naam to koi nahi, main Anees Ul Islam ki website ka madadgar hoon.
+
+Website banane wale ka naam Anees Ul Islam hai.'],
+ [['kaun ho','kon ho','who are you','aap kaun','تم کون'],
+  'Main Anees Ul Islam ki website ka madadgar hoon.
+
+Main aap ke sawalon ka jawab deta hoon taake aap ko intezaar na karna pare. Asal baat cheet Anees se hoti hai, neeche neela Chat wala button hai.'],
+ [['kya karte','karte kya','kya kaam','what do you do','services','kaam kya','آپ کیا کرتے'],
+  'Anees dukaanon ke liye website banata hai.
+
+🏪 Dukaan ki website, cheezon ki tasveerein aur qeematein
+🛒 Gahak ka order seedha aap ke number par
+🌐 Apna domain, jaise yourshop.com
+📲 Mobile par app ki tarah lag jati hai
+🖨 QR wala poster, dukaan par lagane ke liye'],
+ [['kahan rehte','kahan hai','location','city','sheher','address','کہاں رہتے', + city.lower() + ],
+  'Anees Abbottabad mein rehta hai.
+
+Lekin website poore Pakistan ki dukaanon ke liye banti hai. Saara kaam message par ho jata hai, aane jaane ki zaroorat nahi.'],
+ [['price','qeemat','قیمت','kitne pais','cost','charges','rate kya','kitne ki'],
+  'Price ye hai:
+
+🏪 Shop Website: Rs 3,000 – 5,000
+🌐 Shop + Domain: Rs 5,000 – 8,000
+⭐ Big Shop: Rs 8,000 – 16,000
+
+Pehle saal ka domain isi mein shamil hai. Asal price aap ki cheezon par hai, kaam se pehle bata di jayegi.'],
+ [['sasta','discount','kam karo','mehenga','mahenga','offer'],
+  'Price pehle hi kam rakhi hai taake chhoti dukaan bhi banwa sake.
+
+Agar cheezein kam hain to price bhi kam ho jayegi. Anees se baat kar lein, wo aap ki dukaan dekh kar sahi price bata dega.'],
+ [['domain','ڈومین','.com','hosting'],
+  'Domain aap ki dukaan ka apna naam hota hai, jaise yourshop.com
+
+Bina domain ke bhi website chalti hai aur muft rehti hai. Domain se dukaan zyada professional lagti hai.
+
+Pehle saal ka kharcha price mein shamil hai, us ke baad har saal dukaan dar ka hota hai.'],
+ [['renew','dobara pais','har saal','salana','yearly'],
+  'Bina domain wali website ka koi salana kharcha nahi.
+
+Domain wali mein pehla saal price mein shamil hai. Us ke baad har saal domain ki fees dukaan dar deta hai.'],
+ [['din lagein','kitne din','time lage','kab ready','kitni dair','jaldi ban'],
+  'Aam tor par chand din lagte hain.
+
+Aap ko sirf dukaan ka naam, cheezon ki tasveerein aur qeematein bhejni hain. Baaki kaam Anees karega.'],
+ [['demo','misal','example','sample','dikhao'],
+  'Do demo bane hue hain:
+
+💄 Sky Marketing (cosmetics)
+🍰 Noor Bakery
+
+Isi page par neeche aap apni dukaan ka demo khud bhi bana kar dekh sakte hain, bilkul muft.'],
+ [['muft demo','free demo','pehle dekh','try kar'],
+  'Haan, demo muft hai.
+
+Isi page par neeche apni dukaan ka naam likhein, aap ki dukaan jaisi website saamne ban jayegi. Pasand aaye to phir baat aage badhayein.'],
+ [['order','آرڈر','gahak kaise','customer kaise'],
+  'Har cheez ke neeche order wala button hota hai.
+
+Gahak dabata hai to '+WA+' khul jata hai aur order pehle se likha hota hai. Gahak sirf send dabata hai, order seedha aap ke number par aa jata hai.'],
+ [['payment','pay kaise','paisay kaise', + easy.lower() + , + jazz.lower() + ,'advance'],
+  'Gahak Easypaisa ya JazzCash se paise bhej sakta hai, ya cheez milne par naqad de sakta hai. Ye aap ki marzi hai.
+
+Website ke paisay ka tareeqa Anees se baat mein tay ho jata hai.'],
+ [['delivery','ghar bhejna','courier','pohnchana'],
+  'Cheez gahak tak pohnchana dukaan dar ka kaam hai, jaise abhi hota hai.
+
+Website sirf order aap tak pohnchati hai. Delivery ka kharcha aap apni marzi se rakh sakte hain.'],
+ [['tasveer','photo','picture','image'],
+  'Cheezon ki tasveerein aap mobile se le kar bhej dein.
+
+Saaf tasveer ho to website zyada achhi lagti hai. Agar tasveer na ho to Anees munasib tasveer laga dega.'],
+ [['logo','nishan','brand'],
+  'Agar dukaan ka logo hai to wo lag jayega.
+
+Na ho to dukaan ke naam se saaf suthra logo bana diya jayega.'],
+ [['kis dukaan','kis kis','clothes','kapre','mobile shop','bakery','cosmetic','grocery','pharmacy','restaurant','hotel','salon'],
+  'Har qisam ki dukaan ki website ban sakti hai:
+
+👕 Kapre  📱 Mobile  🍰 Bakery
+💄 Cosmetics  🛒 Grocery  💊 Pharmacy
+🍔 Restaurant  💇 Salon
+
+Aap ki dukaan jis qisam ki bhi ho, bata dein.'],
+ [['big shop','bara package','search','cart','tokri','category'],
+  'Big Shop mein ye sab hota hai:
+
+🔍 Cheez dhoondhna (search)
+🗂 Qismein, jaise mardana aur zanana
+🛒 Tokri, kai cheezein ek saath
+🏷 Discount wali qeematein
+📄 Har cheez ka alag page'],
+ [['app','install','play store'],
+  'Website mobile par app ki tarah lag jati hai.
+
+Page ke neeche bayaein taraf Install App wala button hai. Dabane se screen par dukaan ke logo wala nishan aa jata hai. Play Store ki zaroorat nahi aur muft hai.'],
+ [['qr','poster','ishtihar','print','chap'],
+  'Isi page par poster banane wala hissa hai.
+
+Dukaan ka naam likhein, poster ban jayega. Download kar ke chhap lein aur dukaan par laga dein. Gahak camera rakhega to website khul jayegi.'],
+ [['google','search mein','online aana','logon ko pata'],
+  'Website Google par bhi aa sakti hai, taake log dukaan ka naam likhein to aap ki website aaye.
+
+Is mein kuch waqt lagta hai, foran nahi hota.'],
+ [['change','badal','update','nayi cheez','qeemat badal'],
+  'Pehla mahina chhoti tabdeeliyan muft hain, jaise qeemat badalna ya nayi cheez lagana.
+
+Us ke baad har baar ke Rs 500 hain. Big Shop mein do mahine muft hain.'],
+ [['shuru kaise','start kaise','banwani hai','chahiye mujhe','order karna hai website'],
+  'Bohat asaan hai:
+
+1. Neeche neela Chat wala button dabayein
+2. Dukaan ka naam aur qisam batayein
+3. Cheezon ki tasveerein aur qeematein bhejein
+
+Baaki kaam Anees karega.'],
+ [['kya bhejna','kya chahiye hoga','maloomat','information'],
+  'Sirf ye chahiye:
+
+🏪 Dukaan ka naam
+📱 Aap ka number jis par order aaye
+📷 Cheezon ki tasveerein
+💰 Har cheez ki qeemat'],
+ [['number','rabta','contact','phone','baat karni'],
+  'Anees se baat karne ke liye neeche neela Chat wala button dabayein.
+
+Wahan se seedha message chala jayega.'],
+ [['urdu','english','zuban','language'],
+  'Website English mein bhi ban sakti hai aur Urdu mein bhi.
+
+Dono ek saath bhi ho sakti hain, jaise is page par hai.'],
+ [['waqt','timing','kab milte','online kab','subah','raat'],
+  'Message kisi bhi waqt bhej dein.
+
+Jawab jald se jald mil jata hai.'],
+ [['bharosa','trust','dhoka','pehle pais'],
+  'Pehle muft demo dekh lein, phir faisla karein.
+
+Kaam aur price pehle tay hoti hai, taake baad mein koi uljhan na ho.'],
+ [['shukria','thanks','thank you','bohat acha','zabardast'],
+  'Khush amdeed! 😊
+
+Agar dukaan ki website banwani ho to neeche neelay Chat wale button se Anees ko message kar dein.'],
+ [['salam','assalam','hello','hey','hi '],
+  'Wa alaikum assalam! 👋
+
+Main Anees Ul Islam ki website ka madadgar hoon. Aap price, domain, demo ya apni dukaan ke baare mein pooch sakte hain.']
+ ];
+ var best=null,bestScore=0;
+ for(var i=0;i<rules.length;i++){
+  var score=0,keys=rules[i][0];
+  for(var j=0;j<keys.length;j++) if(q.indexOf(keys[j])>-1) score+=keys[j].length;
+  if(score>bestScore){bestScore=score;best=rules[i][1];}
+ }
+ if(best) return best;
+ return 'Ye sawal main samajh nahi saka, maazrat.
+
+Aap in mein se kuch pooch sakte hain:
+• Price kya hai?
+• Aap kya karte hain?
+• Domain kya hota hai?
+• Demo dikhao
+
+Ya seedha Anees se baat kar lein, neeche neela Chat wala button hai.';
 }
 function ask(text){
  if(!text.trim())return;
