@@ -225,6 +225,7 @@ footer{text-align:center;color:var(--muted);padding:26px 0 40px;font-size:14px}
 <div class="pv-item"><b>More products</b><span class="pv-price">Rs —</span></div>
 <a class="pv-btn" id="pvBtn" href="#">Order on WhatsApp</a>
 <p class="pv-note">This is only a preview. Your real website will have all your products.</p>
+<p style="text-align:center;margin-top:12px"><a id="pvDemo" href="demo/sky-marketing.html" style="color:#d12e63;font-weight:800">See a real demo shop ↗</a></p>
 </div>
 </div>
 </section>
@@ -237,6 +238,10 @@ function clean(v,f){v=(v||'').trim();return v?v:f}
 function draw(){
  document.getElementById('pvName').textContent=clean(name.value,'Your Shop Name');
  document.getElementById('pvType').textContent=type.value;
+ var demo=document.getElementById('pvDemo');
+ if(type.value.indexOf('Bakery')===0){demo.href='demo/noor-bakery.html';demo.textContent='See Noor Bakery demo ↗';}
+ else if(type.value.indexOf('Cosmetics')===0){demo.href='demo/sky-marketing.html';demo.textContent='See Sky Marketing demo ↗';}
+ else{demo.href='demo/sky-marketing.html';demo.textContent='See a real demo shop ↗';}
  document.getElementById('pvItem').textContent=clean(item.value,'Your product');
  var p=price.value.replace(/[^0-9]/g,'');
  document.getElementById('pvPrice').textContent=p?('Rs '+Number(p).toLocaleString('en-PK')):'Rs —';
