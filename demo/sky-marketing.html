@@ -42,12 +42,15 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 .modal-box h2{font-size:32px;margin:12px 0}
 .modal-box p{color:#6d5560;line-height:1.75}
 .modal-close{position:absolute;top:16px;right:16px;border:0;background:#ffeef6;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.card{position:relative}
+.heart{position:absolute;top:18px;right:18px;border:0;background:#ffeef6;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="top">🚚 Free delivery on orders over Rs. 2,000 • Cash on Delivery Available</div>
 <header class="wrap"><nav>
 <div class="logo">SKY <span>MARKETING</span></div>
+<button class="cart-btn" style="background:#ffeef6;color:#d81b60" onclick="showWishlist()">❤️ (<span id="wishCount">0</span>)</button>
 <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
 </nav></header>
 <main class="wrap">
@@ -118,7 +121,7 @@ let cart={};
 function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
 function render(list){
  document.getElementById('products').innerHTML=list.map(p=>`
- <article class="card">
+ <article class="card"><button class="heart" id="heart-${p.id}" onclick="toggleWish(${p.id})">${typeof wishlist!=='undefined'&&wishlist.includes(p.id)?'❤️':'🤍'}</button>
  <div class="icon">${p.icon}</div>
  <h3>${p.name}</h3><p>${p.desc}</p>
  <div class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span><span class="badge">${Math.round((1-p.price/p.old)*100)}% OFF</span>`:''}</div>
@@ -174,6 +177,20 @@ function openProduct(id){
  document.getElementById('modal').classList.add('open');
 }
 function closeModal(){document.getElementById('modal').classList.remove('open')}
+</script>
+<script>
+let wishlist=JSON.parse(localStorage.getItem('skyWishlist')||'[]');
+function saveWish(){localStorage.setItem('skyWishlist',JSON.stringify(wishlist));document.getElementById('wishCount').textContent=wishlist.length}
+function toggleWish(id){
+ if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);else wishlist.push(id);
+ saveWish();render(products);
+}
+function showWishlist(){
+ if(!wishlist.length){alert('Your wishlist is empty. Tap 🤍 on any product.');return}
+ render(products.filter(p=>wishlist.includes(p.id)));
+ window.scrollTo({top:600,behavior:'smooth'});
+}
+saveWish();render(products);
 </script>
 </body>
 </html>
