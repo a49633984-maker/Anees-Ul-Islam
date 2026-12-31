@@ -30,6 +30,9 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 .checkout{display:block;text-align:center;background:#25d366;color:#fff;padding:17px;border-radius:999px;font-weight:900}
 .empty{color:#5d7265;line-height:1.7}footer{text-align:center;padding:30px;color:#5d7265}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:36px 26px}.logo{font-size:23px}}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 25px}
+.cat-btn{border:1px solid #f3c6da;background:#fff;color:#8e2a6b;padding:11px 18px;border-radius:999px;font-weight:900;cursor:pointer}
+.cat-btn.active{background:#e0447c;color:#fff;border-color:#e0447c}
 </style>
 </head>
 <body>
@@ -45,6 +48,13 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 <p>Choose your items, add them to cart and send your complete order directly on WhatsApp. Simple, fast and easy for every customer.</p>
 </section>
 <input class="search" id="search" placeholder="Search cosmetics... e.g. lipstick, serum, perfume">
+<div class="cats">
+<button class="cat-btn active" onclick="filterCat('all',this)">All</button>
+<button class="cat-btn" onclick="filterCat('makeup',this)">💄 Makeup</button>
+<button class="cat-btn" onclick="filterCat('skincare',this)">🌸 Skin Care</button>
+<button class="cat-btn" onclick="filterCat('perfume',this)">🌹 Perfume</button>
+<button class="cat-btn" onclick="filterCat('hair',this)">🧖 Hair</button>
+</div>
 <section class="grid" id="products"></section>
 </main>
 <aside class="drawer" id="drawer">
@@ -61,15 +71,15 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 <footer><b>SKY MARKETING</b><br>Demo online shop created by Anees Ul Islam</footer>
 <script>
 const products=[
-{id:1,icon:'💄',name:'Matte Lipstick',desc:'Long-lasting matte lipstick with rich and smooth colour.',price:650},
-{id:2,icon:'🧴',name:'Vitamin C Serum',desc:'Brightening face serum for fresh and glowing skin.',price:1450},
-{id:3,icon:'🧼',name:'Face Wash 150ml',desc:'Gentle daily face wash for clean and soft skin.',price:550},
-{id:4,icon:'✨',name:'Foundation',desc:'Smooth full-coverage foundation for a natural look.',price:1250},
-{id:5,icon:'🌸',name:'Moisturizer Cream',desc:'Soft moisturizing cream for daily skin care.',price:850},
-{id:6,icon:'🌹',name:'Perfume 100ml',desc:'Long-lasting sweet fragrance for daily use.',price:2350},
-{id:7,icon:'💅',name:'Nail Polish Set',desc:'Beautiful shiny colours for every style.',price:750},
-{id:8,icon:'🪞',name:'Compact Powder',desc:'Light compact powder for smooth and fresh makeup.',price:950},
-{id:9,icon:'🧖‍♀️',name:'Hair Shampoo 400ml',desc:'Gentle shampoo for soft, shiny and healthy hair.',price:780}
+{id:1,cat:'makeup',icon:'💄',name:'Matte Lipstick',desc:'Long-lasting matte lipstick with rich and smooth colour.',price:650},
+{id:2,cat:'skincare',icon:'🧴',name:'Vitamin C Serum',desc:'Brightening face serum for fresh and glowing skin.',price:1450},
+{id:3,cat:'skincare',icon:'🧼',name:'Face Wash 150ml',desc:'Gentle daily face wash for clean and soft skin.',price:550},
+{id:4,cat:'makeup',icon:'✨',name:'Foundation',desc:'Smooth full-coverage foundation for a natural look.',price:1250},
+{id:5,cat:'skincare',icon:'🌸',name:'Moisturizer Cream',desc:'Soft moisturizing cream for daily skin care.',price:850},
+{id:6,cat:'perfume',icon:'🌹',name:'Perfume 100ml',desc:'Long-lasting sweet fragrance for daily use.',price:2350},
+{id:7,cat:'makeup',icon:'💅',name:'Nail Polish Set',desc:'Beautiful shiny colours for every style.',price:750},
+{id:8,cat:'makeup',icon:'🪞',name:'Compact Powder',desc:'Light compact powder for smooth and fresh makeup.',price:950},
+{id:9,cat:'hair',icon:'🧖‍♀️',name:'Hair Shampoo 400ml',desc:'Gentle shampoo for soft, shiny and healthy hair.',price:780}
 ];
 let cart={};
 function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
@@ -111,6 +121,13 @@ function update(){
 }
 ['custName','custPhone','custAddress'].forEach(id=>document.getElementById(id).addEventListener('input',update));
 update();
+</script>
+<script>
+function filterCat(cat,btn){
+ document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ render(cat==='all'?products:products.filter(p=>p.cat===cat));
+}
 </script>
 </body>
 </html>
