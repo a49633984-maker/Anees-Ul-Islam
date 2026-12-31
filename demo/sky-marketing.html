@@ -33,10 +33,12 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 .cats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 25px}
 .cat-btn{border:1px solid #f3c6da;background:#fff;color:#8e2a6b;padding:11px 18px;border-radius:999px;font-weight:900;cursor:pointer}
 .cat-btn.active{background:#e0447c;color:#fff;border-color:#e0447c}
+.old{color:#a58a97;text-decoration:line-through;font-size:16px;margin-left:8px}
+.badge{display:inline-block;background:#ffe3ee;color:#d81b60;font-weight:900;font-size:13px;padding:5px 10px;border-radius:999px;margin-left:8px}
 </style>
 </head>
 <body>
-<div class="top">Demo online shop by Anees Ul Islam — Order goes directly to WhatsApp</div>
+<div class="top">🚚 Free delivery on orders over Rs. 2,000 • Cash on Delivery Available</div>
 <header class="wrap"><nav>
 <div class="logo">SKY <span>MARKETING</span></div>
 <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
@@ -71,14 +73,14 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 <footer><b>SKY MARKETING</b><br>Demo online shop created by Anees Ul Islam</footer>
 <script>
 const products=[
-{id:1,cat:'makeup',icon:'💄',name:'Matte Lipstick',desc:'Long-lasting matte lipstick with rich and smooth colour.',price:650},
-{id:2,cat:'skincare',icon:'🧴',name:'Vitamin C Serum',desc:'Brightening face serum for fresh and glowing skin.',price:1450},
+{id:1,cat:'makeup',icon:'💄',name:'Matte Lipstick',desc:'Long-lasting matte lipstick with rich and smooth colour.',price:650,old:850},
+{id:2,cat:'skincare',icon:'🧴',name:'Vitamin C Serum',desc:'Brightening face serum for fresh and glowing skin.',price:1450,old:1850},
 {id:3,cat:'skincare',icon:'🧼',name:'Face Wash 150ml',desc:'Gentle daily face wash for clean and soft skin.',price:550},
-{id:4,cat:'makeup',icon:'✨',name:'Foundation',desc:'Smooth full-coverage foundation for a natural look.',price:1250},
+{id:4,cat:'makeup',icon:'✨',name:'Foundation',desc:'Smooth full-coverage foundation for a natural look.',price:1250,old:1600},
 {id:5,cat:'skincare',icon:'🌸',name:'Moisturizer Cream',desc:'Soft moisturizing cream for daily skin care.',price:850},
-{id:6,cat:'perfume',icon:'🌹',name:'Perfume 100ml',desc:'Long-lasting sweet fragrance for daily use.',price:2350},
+{id:6,cat:'perfume',icon:'🌹',name:'Perfume 100ml',desc:'Long-lasting sweet fragrance for daily use.',price:2350,old:2950},
 {id:7,cat:'makeup',icon:'💅',name:'Nail Polish Set',desc:'Beautiful shiny colours for every style.',price:750},
-{id:8,cat:'makeup',icon:'🪞',name:'Compact Powder',desc:'Light compact powder for smooth and fresh makeup.',price:950},
+{id:8,cat:'makeup',icon:'🪞',name:'Compact Powder',desc:'Light compact powder for smooth and fresh makeup.',price:950,old:1200},
 {id:9,cat:'hair',icon:'🧖‍♀️',name:'Hair Shampoo 400ml',desc:'Gentle shampoo for soft, shiny and healthy hair.',price:780}
 ];
 let cart={};
@@ -88,7 +90,7 @@ function render(list){
  <article class="card">
  <div class="icon">${p.icon}</div>
  <h3>${p.name}</h3><p>${p.desc}</p>
- <div class="price">${money(p.price)}</div>
+ <div class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span><span class="badge">${Math.round((1-p.price/p.old)*100)}% OFF</span>`:''}</div>
  <button class="add" onclick="add(${p.id})">Add to Cart +</button>
  </article>`).join('')||'<p>No product found.</p>';
 }
