@@ -44,7 +44,7 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 <h1>Beauty Online,<br>Order on WhatsApp.</h1>
 <p>Choose your items, add them to cart and send your complete order directly on WhatsApp. Simple, fast and easy for every customer.</p>
 </section>
-<input class="search" id="search" placeholder="Search products... e.g. lipstick, serum, perfume">
+<input class="search" id="search" placeholder="Search cosmetics... e.g. lipstick, serum, perfume">
 <section class="grid" id="products"></section>
 </main>
 <aside class="drawer" id="drawer">
@@ -52,6 +52,9 @@ h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
 <h2>Your Cart</h2>
 <div id="cartItems"></div>
 <div class="total"><span>Total</span><span id="total">Rs. 0</span></div>
+<input class="search" id="custName" placeholder="Your name">
+<input class="search" id="custPhone" placeholder="Your phone number">
+<input class="search" id="custAddress" placeholder="Your complete address">
 <a class="checkout" id="checkout" href="#" target="_blank" rel="noopener">Order on WhatsApp ↗</a>
 <p class="empty">Your complete order will be written automatically in WhatsApp.</p>
 </aside>
@@ -103,9 +106,10 @@ function update(){
  document.getElementById('total').textContent=money(total);
  let msg='Assalamualaikum Sky Marketing, I want to order:%0A%0A';
  ids.forEach(id=>{const p=products.find(x=>x.id==id);msg+=`${p.name} x ${cart[id]} = ${money(p.price*cart[id])}%0A`});
- msg+=`%0ATotal: ${money(total)}`;
+ msg+=`%0ATotal: ${money(total)}%0A%0AName: ${encodeURIComponent(document.getElementById('custName').value||'-')}%0APhone: ${encodeURIComponent(document.getElementById('custPhone').value||'-')}%0AAddress: ${encodeURIComponent(document.getElementById('custAddress').value||'-')}`;
  document.getElementById('checkout').href='https://wa.me/923400480263?text='+msg;
 }
+['custName','custPhone','custAddress'].forEach(id=>document.getElementById(id).addEventListener('input',update));
 update();
 </script>
 </body>
