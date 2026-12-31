@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Marketing — Online Shop Demo</title>
+<meta name="description" content="Demo online shop with cart and 【entity-WhatsApp¦canonical_name=WhatsApp】 ordering, created by Anees Ul Islam.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff7fb;color:#2b1220}
+a{text-decoration:none}.wrap{width:min(1150px,92%);margin:auto}
+.top{background:#8e2a6b;color:#fff;text-align:center;padding:10px;font-size:14px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:15px}
+.logo{font-size:28px;font-weight:900}.logo span{color:#e0447c}
+.cart-btn{background:#2b1220;color:#fff;border:0;padding:13px 20px;border-radius:999px;font-weight:900;cursor:pointer}
+.hero{background:linear-gradient(135deg,#8e2a6b,#e0447c);color:#fff;border-radius:36px;padding:55px;margin:15px 0 45px}
+.tag{letter-spacing:2px;font-weight:900;font-size:13px;color:#ffd3e6}
+h1{font-size:clamp(42px,7vw,72px);line-height:1;margin:15px 0}
+.hero p{font-size:18px;line-height:1.7;max-width:650px;color:#ffeef6}
+.search{width:100%;padding:17px 20px;border:1px solid #cfe5d6;border-radius:999px;font-size:16px;margin:10px 0 25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:70px}
+.card{background:#fff;border:1px solid #dcebe1;border-radius:28px;padding:28px}
+.icon{font-size:58px}.card h3{font-size:23px;margin:14px 0 8px}
+.card p{color:#5d7265;line-height:1.6}.price{font-size:25px;font-weight:900;color:#8e2a6b}
+.add{width:100%;background:#e0447c;color:#fff;border:0;padding:15px;border-radius:999px;font-weight:900;margin-top:18px;cursor:pointer}
+.drawer{position:fixed;top:0;right:-430px;width:min(410px,94vw);height:100%;background:#fff;z-index:20;box-shadow:-20px 0 50px rgba(0,0,0,.2);padding:28px;transition:.3s;overflow:auto}
+.drawer.open{right:0}.close{float:right;border:0;background:#eef6f0;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e5efe8;padding:16px 0}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #cfe5d6;background:#fff;font-weight:900}
+.total{font-size:25px;font-weight:900;display:flex;justify-content:space-between;margin:24px 0}
+.checkout{display:block;text-align:center;background:#25d366;color:#fff;padding:17px;border-radius:999px;font-weight:900}
+.empty{color:#5d7265;line-height:1.7}footer{text-align:center;padding:30px;color:#5d7265}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:36px 26px}.logo{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="top">Demo online shop by Anees Ul Islam — Order goes directly to WhatsApp</div>
+<header class="wrap"><nav>
+<div class="logo">SKY <span>MARKETING</span></div>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="tag">COSMETICS SHOP</div>
+<h1>Beauty Online,<br>Order on WhatsApp.</h1>
+<p>Choose your items, add them to cart and send your complete order directly on WhatsApp. Simple, fast and easy for every customer.</p>
+</section>
+<input class="search" id="search" placeholder="Search products... e.g. lipstick, serum, perfume">
+<section class="grid" id="products"></section>
+</main>
+<aside class="drawer" id="drawer">
+<button class="close" onclick="closeCart()">×</button>
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<div class="total"><span>Total</span><span id="total">Rs. 0</span></div>
+<a class="checkout" id="checkout" href="#" target="_blank" rel="noopener">Order on WhatsApp ↗</a>
+<p class="empty">Your complete order will be written automatically in WhatsApp.</p>
+</aside>
+<footer><b>SKY MARKETING</b><br>Demo online shop created by Anees Ul Islam</footer>
+<script>
+const products=[
+{id:1,icon:'💄',name:'Matte Lipstick',desc:'Long-lasting matte lipstick with rich and smooth colour.',price:650},
+{id:2,icon:'🧴',name:'Vitamin C Serum',desc:'Brightening face serum for fresh and glowing skin.',price:1450},
+{id:3,icon:'🧼',name:'Face Wash 150ml',desc:'Gentle daily face wash for clean and soft skin.',price:550},
+{id:4,icon:'✨',name:'Foundation',desc:'Smooth full-coverage foundation for a natural look.',price:1250},
+{id:5,icon:'🌸',name:'Moisturizer Cream',desc:'Soft moisturizing cream for daily skin care.',price:850},
+{id:6,icon:'🌹',name:'Perfume 100ml',desc:'Long-lasting sweet fragrance for daily use.',price:2350},
+{id:7,icon:'💅',name:'Nail Polish Set',desc:'Beautiful shiny colours for every style.',price:750},
+{id:8,icon:'🪞',name:'Compact Powder',desc:'Light compact powder for smooth and fresh makeup.',price:950},
+{id:9,icon:'🧖‍♀️',name:'Hair Shampoo 400ml',desc:'Gentle shampoo for soft, shiny and healthy hair.',price:780}
+];
+let cart={};
+function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
+function render(list){
+ document.getElementById('products').innerHTML=list.map(p=>`
+ <article class="card">
+ <div class="icon">${p.icon}</div>
+ <h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="price">${money(p.price)}</div>
+ <button class="add" onclick="add(${p.id})">Add to Cart +</button>
+ </article>`).join('')||'<p>No product found.</p>';
+}
+render(products);
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ render(products.filter(p=>p.name.toLowerCase().includes(q)));
+});
+</script>
+<script>
+function openCart(){document.getElementById('drawer').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+function add(id){cart[id]=(cart[id]||0)+1;update();openCart()}
+function change(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];update()}
+function update(){
+ const ids=Object.keys(cart);
+ let total=0,count=0;
+ document.getElementById('cartItems').innerHTML=ids.length?ids.map(id=>{
+  const p=products.find(x=>x.id==id),q=cart[id];
+  total+=p.price*q;count+=q;
+  return `<div class="row"><div><b>${p.icon} ${p.name}</b><br>${money(p.price)} × ${q}<br><b>${money(p.price*q)}</b></div>
+  <div class="qty"><button onclick="change(${id},-1)">−</button> ${q} <button onclick="change(${id},1)">+</button></div></div>`;
+ }).join(''):'<p class="empty">Your cart is empty.<br>Add cosmetics from the shop.</p>';
+ document.getElementById('count').textContent=count;
+ document.getElementById('total').textContent=money(total);
+ let msg='Assalamualaikum Sky Marketing, I want to order:%0A%0A';
+ ids.forEach(id=>{const p=products.find(x=>x.id==id);msg+=`${p.name} x ${cart[id]} = ${money(p.price*cart[id])}%0A`});
+ msg+=`%0ATotal: ${money(total)}`;
+ document.getElementById('checkout').href='https://wa.me/923400480263?text='+msg;
+}
+update();
+</script>
+</body>
+</html>
