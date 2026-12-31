@@ -273,6 +273,89 @@ draw();
 })();
 </script>
 
+
+<section class="container" id="qr-poster">
+<h2>Make your shop poster</h2>
+<p class="sub">Write your shop name and download a poster. Print it and put it in your shop. Customers scan the code and open your website.</p>
+<p class="sub" style="direction:rtl;text-align:right;font-size:17px">اپنی دکان کا نام لکھیں اور اشتہار اتار لیں۔ چھاپ کر دکان پر لگائیں، گاہک موبائل سے دیکھ کر سیدھا آپ کی website پر آ جائے گا۔</p>
+<div class="builder">
+<div class="card">
+<div class="field"><label>Shop name · دکان کا نام</label><input id="qName" maxlength="30" value="Anees Ul Islam"></div>
+<div class="field"><label>One line · ایک line</label><input id="qLine" maxlength="44" value="Shop websites in Pakistan"></div>
+<div class="field"><label>Your website link · آپ کا link</label><input id="qLink" value="https://a49633984-maker.github.io/Anees-Ul-Islam/shop-website.html"></div>
+<div class="field"><label>Colour · رنگ</label>
+<select id="qColour">
+<option value="pink">Pink</option><option value="blue">Blue</option>
+<option value="green">Green</option><option value="purple">Purple</option>
+<option value="gold">Golden</option>
+</select></div>
+<button class="btn" id="qDownload" type="button" style="width:100%;border:0">Download Poster ⬇</button>
+<p id="qMsg" style="color:#0e9f6e;font-weight:700;margin-top:12px;text-align:center"></p>
+</div>
+<div class="phone" style="text-align:center">
+<canvas id="qrPoster" width="1080" height="1350" style="width:100%;height:auto;border-radius:18px"></canvas>
+</div>
+</div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('qrPoster'),ctx=cv.getContext('2d');
+var name=document.getElementById('qName'),line=document.getElementById('qLine'),
+link=document.getElementById('qLink'),colour=document.getElementById('qColour');
+var themes={pink:['#f04478','#ff884f'],blue:['#2563eb','#38bdf8'],green:['#0e9f6e','#34c759'],purple:['#7c3aed','#c026d3'],gold:['#b45309','#f59e0b']};
+function round(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function fit(text,max,size,weight){
+ ctx.font=weight+' '+size+'px Manrope, sans-serif';
+ while(ctx.measureText(text).width>max&&size>30){size-=4;ctx.font=weight+' '+size+'px Manrope, sans-serif';}
+ return size;
+}
+function draw(){
+ var t=themes[colour.value]||themes.pink;
+ var g=ctx.createLinearGradient(0,0,1080,1350);
+ g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);
+ ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle='rgba(255,255,255,.16)';
+ ctx.beginPath();ctx.arc(980,120,260,0,7);ctx.fill();
+ ctx.beginPath();ctx.arc(60,1260,300,0,7);ctx.fill();
+ ctx.fillStyle='#ffffff';round(70,70,940,1210,56);ctx.fill();
+ ctx.textAlign='center';ctx.fillStyle='#221631';
+ var shop=(name.value||'Your Shop').trim()||'Your Shop';
+ fit(shop,820,86,'800');ctx.fillText(shop,540,225);
+ ctx.fillStyle=t[0];
+ var ln=(line.value||'').trim();
+ fit(ln,820,44,'700');ctx.fillText(ln,540,300);
+ ctx.fillStyle='#6f6478';ctx.font='600 38px Manrope, sans-serif';
+ ctx.fillText('Scan with your mobile camera',540,392);
+ ctx.fillText('موبائل کے کیمرے سے دیکھیں',540,448);
+ try{
+  var qr=qrcode(0,'M');qr.addData(link.value.trim());qr.make();
+  var n=qr.getModuleCount(),box=620,cell=box/n,x0=540-box/2,y0=510;
+  ctx.fillStyle='#ffffff';round(x0-34,y0-34,box+68,box+68,36);ctx.fill();
+  ctx.strokeStyle=t[0];ctx.lineWidth=6;round(x0-34,y0-34,box+68,box+68,36);ctx.stroke();
+  ctx.fillStyle='#221631';
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++)
+   if(qr.isDark(r,c))ctx.fillRect(x0+c*cell,y0+r*cell,Math.ceil(cell),Math.ceil(cell));
+ }catch(e){
+  ctx.fillStyle='#d12e63';ctx.font='700 40px Manrope, sans-serif';
+  ctx.fillText('Link bohat lamba hai',540,820);
+ }
+ ctx.fillStyle='#221631';ctx.font='800 46px Manrope, sans-serif';
+ ctx.fillText('Products · Prices · Order',540,1245);
+}
+[name,line,link,colour].forEach(function(el){el.addEventListener('input',draw);el.addEventListener('change',draw);});
+document.getElementById('qDownload').addEventListener('click',function(){
+ draw();
+ var a=document.createElement('a');
+ a.download=((name.value||'shop').trim().replace(/[^a-z0-9]+/gi,'-')||'shop')+'-poster.png';
+ a.href=cv.toDataURL('image/png');a.click();
+ document.getElementById('qMsg').textContent='Poster download ho gaya ✓';
+});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(draw);}
+draw();
+})();
+</script>
+
 <div class="container"><div class="cta">
 <h2>Want a website for your shop?</h2>
 <p>Send me your shop name on WhatsApp. I will show you a demo first, then tell you the price.</p>
