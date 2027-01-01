@@ -61,11 +61,11 @@ gtag('config','G-2G3BQ7V03N');
 </script>
 </head>
 <body>
-<div class="top"><img class="realicon" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80" alt=""> Free delivery on orders over Rs. 2,000 • Cash on Delivery Available</div>
+<div class="top">🚚 Free delivery on orders over Rs. 2,000 • Cash on Delivery Available</div>
 <header class="wrap"><nav>
 <div class="logo">SKY <span>MARKETING</span></div>
-<button class="cart-btn" style="background:#ffeef6;color:#d81b60" onclick="showWishlist()"> (<span id="wishCount">0</span>)</button>
-<button class="cart-btn" onclick="openCart()"><img class="realicon" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=400&q=80" alt=""> Cart (<span id="count">0</span>)</button>
+<button class="cart-btn" style="background:#ffeef6;color:#d81b60" onclick="showWishlist()">❤️ (<span id="wishCount">0</span>)</button>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
 </nav></header>
 <main class="wrap">
 <section class="hero">
@@ -76,10 +76,10 @@ gtag('config','G-2G3BQ7V03N');
 <input class="search" id="search" placeholder="Search cosmetics... e.g. lipstick, serum, perfume">
 <div class="cats">
 <button class="cat-btn active" onclick="filterCat('all',this)">All</button>
-<button class="cat-btn" onclick="filterCat('makeup',this)"><img class="realicon" src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=400&q=80" alt=""> Makeup</button>
-<button class="cat-btn" onclick="filterCat('skincare',this)"><img class="realicon" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80" alt=""> Skin Care</button>
-<button class="cat-btn" onclick="filterCat('perfume',this)"> Perfume</button>
-<button class="cat-btn" onclick="filterCat('hair',this)"> Hair</button>
+<button class="cat-btn" onclick="filterCat('makeup',this)">💄 Makeup</button>
+<button class="cat-btn" onclick="filterCat('skincare',this)">🌸 Skin Care</button>
+<button class="cat-btn" onclick="filterCat('perfume',this)">🌹 Perfume</button>
+<button class="cat-btn" onclick="filterCat('hair',this)">🧖 Hair</button>
 </div>
 <section class="grid" id="products"></section>
 </main>
@@ -98,9 +98,9 @@ gtag('config','G-2G3BQ7V03N');
 <div class="tag">WHY SHOP WITH US</div>
 <h2 style="font-size:40px;margin:12px 0 30px">Trusted by Happy Customers</h2>
 <div class="grid" style="padding-bottom:25px">
-<article class="card"><div class="icon"><img class="realicon" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80" alt=""></div><h3>Fast Delivery</h3><p>Delivery all over Pakistan within 2 to 4 working days.</p></article>
-<article class="card"><div class="icon"><img class="realicon" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=80" alt=""></div><h3>Cash on Delivery</h3><p>Pay only when your order reaches your home.</p></article>
-<article class="card"><div class="icon"><img class="realicon" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=80" alt=""></div><h3>Original Products</h3><p>100% original cosmetics, checked before packing.</p></article>
+<article class="card"><div class="icon">🚚</div><h3>Fast Delivery</h3><p>Delivery all over Pakistan within 2 to 4 working days.</p></article>
+<article class="card"><div class="icon">💵</div><h3>Cash on Delivery</h3><p>Pay only when your order reaches your home.</p></article>
+<article class="card"><div class="icon">✅</div><h3>Original Products</h3><p>100% original cosmetics, checked before packing.</p></article>
 </div>
 <div class="grid" style="padding-bottom:0">
 <article class="card"><div class="icon">⭐⭐⭐⭐⭐</div><p>"Serum quality is excellent. My skin feels fresh and glowing."</p><b>— Ayesha, Lahore</b></article>
@@ -114,28 +114,28 @@ gtag('config','G-2G3BQ7V03N');
 <div class="modal-icon" id="mIcon"></div>
 <h2 id="mName"></h2>
 <p id="mDesc"></p>
-<p><img class="realicon" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=80" alt=""> Original product &nbsp; <img class="realicon" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=400&q=80" alt=""> Fast delivery &nbsp; <img class="realicon" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=80" alt=""> Cash on Delivery</p>
+<p>✅ Original product &nbsp; 🚚 Fast delivery &nbsp; 💵 Cash on Delivery</p>
 <div class="price" id="mPrice"></div>
 <button class="add" id="mAdd">Add to Cart +</button>
 </div></div>
 <footer><b>SKY MARKETING</b><br>Demo online shop created by Anees Ul Islam</footer>
 <script>
 const products=[
-{id:1,img:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'<img class="realicon" src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=400&q=80" alt="">',name:'Matte Lipstick',desc:'Long-lasting matte lipstick with rich and smooth colour.',price:650,old:850},
-{id:2,img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80&auto=format&fit=crop',cat:'skincare',icon:'<img class="realicon" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" alt="">',name:'Vitamin C Serum',desc:'Brightening face serum for fresh and glowing skin.',price:1450,old:1850},
-{id:3,img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80&auto=format&fit=crop',cat:'skincare',icon:'',name:'Face Wash 150ml',desc:'Gentle daily face wash for clean and soft skin.',price:550},
-{id:4,img:'https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'',name:'Foundation',desc:'Smooth full-coverage foundation for a natural look.',price:1250,old:1600},
-{id:5,img:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80&auto=format&fit=crop',cat:'skincare',icon:'<img class="realicon" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80" alt="">',name:'Moisturizer Cream',desc:'Soft moisturizing cream for daily skin care.',price:850},
-{id:6,img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80&auto=format&fit=crop',cat:'perfume',icon:'',name:'Perfume 100ml',desc:'Long-lasting sweet fragrance for daily use.',price:2350,old:2950},
-{id:7,img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'',name:'Nail Polish Set',desc:'Beautiful shiny colours for every style.',price:750},
-{id:8,img:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'',name:'Compact Powder',desc:'Light compact powder for smooth and fresh makeup.',price:950,old:1200},
-{id:9,img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80&auto=format&fit=crop',cat:'hair',icon:'‍',name:'Hair Shampoo 400ml',desc:'Gentle shampoo for soft, shiny and healthy hair.',price:780}
+{id:1,img:'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'💄',name:'Matte Lipstick',desc:'Long-lasting matte lipstick with rich and smooth colour.',price:650,old:850},
+{id:2,img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80&auto=format&fit=crop',cat:'skincare',icon:'🧴',name:'Vitamin C Serum',desc:'Brightening face serum for fresh and glowing skin.',price:1450,old:1850},
+{id:3,img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80&auto=format&fit=crop',cat:'skincare',icon:'🧼',name:'Face Wash 150ml',desc:'Gentle daily face wash for clean and soft skin.',price:550},
+{id:4,img:'https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'✨',name:'Foundation',desc:'Smooth full-coverage foundation for a natural look.',price:1250,old:1600},
+{id:5,img:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80&auto=format&fit=crop',cat:'skincare',icon:'🌸',name:'Moisturizer Cream',desc:'Soft moisturizing cream for daily skin care.',price:850},
+{id:6,img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80&auto=format&fit=crop',cat:'perfume',icon:'🌹',name:'Perfume 100ml',desc:'Long-lasting sweet fragrance for daily use.',price:2350,old:2950},
+{id:7,img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'💅',name:'Nail Polish Set',desc:'Beautiful shiny colours for every style.',price:750},
+{id:8,img:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80&auto=format&fit=crop',cat:'makeup',icon:'🪞',name:'Compact Powder',desc:'Light compact powder for smooth and fresh makeup.',price:950,old:1200},
+{id:9,img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80&auto=format&fit=crop',cat:'hair',icon:'🧖‍♀️',name:'Hair Shampoo 400ml',desc:'Gentle shampoo for soft, shiny and healthy hair.',price:780}
 ];
 let cart={};
 function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
 function render(list){
  document.getElementById('products').innerHTML=list.map(p=>`
- <article class="card"><button class="heart" id="heart-${p.id}" onclick="toggleWish(${p.id})">${typeof wishlist!=='undefined'&&wishlist.includes(p.id)?'':''}</button>
+ <article class="card"><button class="heart" id="heart-${p.id}" onclick="toggleWish(${p.id})">${typeof wishlist!=='undefined'&&wishlist.includes(p.id)?'❤️':'🤍'}</button>
  <img class="p-img" src="${p.img}" alt="${p.name}" loading="lazy">
  <h3>${p.name}</h3><p>${p.desc}</p>
  <div class="price">${money(p.price)}${p.old?`<span class="old">${money(p.old)}</span><span class="badge">${Math.round((1-p.price/p.old)*100)}% OFF</span>`:''}</div>
@@ -200,7 +200,7 @@ function toggleWish(id){
  saveWish();render(products);
 }
 function showWishlist(){
- if(!wishlist.length){alert('Your wishlist is empty. Tap  on any product.');return}
+ if(!wishlist.length){alert('Your wishlist is empty. Tap 🤍 on any product.');return}
  render(products.filter(p=>wishlist.includes(p.id)));
  window.scrollTo({top:600,behavior:'smooth'});
 }
