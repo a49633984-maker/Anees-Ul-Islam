@@ -204,6 +204,21 @@ var EXTRA = [
 {id:3026,name:'Soft Teddy Bear',price:1350,old:1850,cat:'Kids',emoji:'',img:'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=70'},
 ];
 EXTRA.forEach(function(p){ if(!products.some(function(x){ return x.id === p.id; })) products.push(p); });
+var BEAUTY = [
+{id:4000,name:'Luxury Skincare Set',price:3450,old:4050,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80'},
+{id:4001,name:'Glow Face Cream',price:1850,old:2450,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80'},
+{id:4002,name:'Makeup Palette',price:2250,old:2850,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80'},
+{id:4003,name:'Herbal Shampoo',price:950,old:1550,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=80'},
+{id:4004,name:'Natural Soap Bar',price:450,old:1050,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=900&q=80'},
+{id:4005,name:'Essential Oil',price:1250,old:1850,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80'},
+{id:4006,name:'Face Mask',price:850,old:1450,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=900&q=80'},
+{id:4007,name:'Sunscreen Cream',price:1150,old:1750,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=80'},
+{id:4008,name:'Beauty Care Bottles',price:2650,old:3250,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=900&q=80'},
+{id:4009,name:'Pink Beauty Set',price:2950,old:3550,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=900&q=80'},
+{id:4010,name:'Bridal Makeup Kit',price:4850,old:5450,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80'},
+{id:4011,name:'Vitamin Serum',price:1950,old:2550,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80'},
+];
+BEAUTY.slice().reverse().forEach(function(p){ if(!products.some(function(x){ return x.id === p.id; })) products.unshift(p); });
 var showLimit = 24;
 function money(n){ return 'Rs ' + Number(n).toLocaleString('en-PK'); }
 function el(id){ return document.getElementById(id); }
