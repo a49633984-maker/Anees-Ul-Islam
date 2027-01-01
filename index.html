@@ -1106,8 +1106,8 @@ document.getElementById('askForm').addEventListener('submit',function(e){
  + '<div class="step"><b>02</b><h3>I design</h3><p>A premium look made for your customers.</p></div>'
  + '<div class="step"><b>03</b><h3>You sell</h3><p>Orders come straight to your WhatsApp.</p></div>'
  + '</div>';
- var footer = document.querySelector('footer');
- if(footer) footer.parentNode.insertBefore(sec, footer);
+ var first = document.querySelector('section');
+ if(first && first.parentNode) first.parentNode.insertBefore(sec, first.nextSibling);
  else document.body.appendChild(sec);
 })();
 </script>
