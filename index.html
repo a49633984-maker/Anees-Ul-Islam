@@ -1185,5 +1185,31 @@ body{padding-bottom:86px}
  });
 })();
 </script>
+
+<style>
+.installbtn{position:fixed;left:14px;bottom:96px;z-index:10000;padding:13px 18px;border:0;border-radius:99px;background:linear-gradient(100deg,#b9824e,#e3b778);color:#211307;font-weight:900;font-family:Manrope,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+</style>
+<script>
+(function(){
+ if(document.querySelector('.installbtn')) return;
+ var deferred = null;
+ window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  deferred = e;
+ });
+ var btn = document.createElement('button');
+ btn.className = 'installbtn';
+ btn.type = 'button';
+ btn.textContent = 'Install App';
+ btn.addEventListener('click', function(){
+  if(deferred){
+   deferred.prompt();
+  } else {
+   alert('Install karne ke liye website Chrome mein kholein, phir upar teen nuqte dabayein aur Install app chunein.');
+  }
+ });
+ document.body.appendChild(btn);
+})();
+</script>
 </body>
 </html>
