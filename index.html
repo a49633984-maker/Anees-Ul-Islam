@@ -1111,5 +1111,49 @@ document.getElementById('askForm').addEventListener('submit',function(e){
  else document.body.appendChild(sec);
 })();
 </script>
+
+<style>
+.bigdark{background:#211307;color:#fff8ee;padding:34px 20px 30px;font-family:Manrope,sans-serif}
+.bigdark .tag{letter-spacing:.24em;font-size:11px;font-weight:900;color:#e3b778;text-align:center}
+.bigdark h2{font-size:44px;line-height:1.05;text-align:center;margin:14px 0 8px;color:#fff8ee !important}
+.bigdark h2 span{color:#e3b778}
+.bigdark .sub{text-align:center;font-size:21px;margin:0 0 22px}
+.bigdark .photo{width:230px;height:290px;object-fit:cover;display:block;margin:0 auto;border:3px solid #e3b778;border-radius:18px}
+.bigdark .row{display:flex;gap:12px;margin-top:24px}
+.bigdark .row a{flex:1;text-align:center;padding:16px 8px;border-radius:14px;text-decoration:none;font-weight:900;background:linear-gradient(100deg,#b9824e,#e3b778);color:#211307}
+.bigdark .row a.ghost{background:transparent;color:#fff8ee;border:2px solid #b9824e}
+.bigdark .stats{display:flex;margin-top:26px;border-top:1px solid #5a3d22;border-bottom:1px solid #5a3d22}
+.bigdark .stats div{flex:1;text-align:center;padding:16px 4px}
+.bigdark .stats b{display:block;font-size:24px;color:#e3b778}
+.bigdark .stats small{opacity:.8}
+.bottomnav{position:fixed;left:14px;right:14px;bottom:14px;z-index:9998;display:flex;background:#211307;border:1px solid #b9824e;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.bottomnav a{flex:1;text-align:center;padding:14px 4px;color:#fff8ee;text-decoration:none;font-weight:800;font-size:13px;font-family:Manrope,sans-serif}
+.bottomnav a.on{color:#e3b778}
+body{padding-bottom:86px}
+</style>
+<script>
+(function(){
+ if(document.querySelector('.bigdark')) return;
+ var sec = document.createElement('section');
+ sec.className = 'bigdark';
+ sec.innerHTML = '<div class="tag">WEB DESIGNER AND DEVELOPER</div>'
+    + '<h2>ANEES UL <span>ISLAM</span></h2>'
+    + '<p class="sub">I build shops that sell.</p>'
+    + '<img class="photo" src="static/profile.jpg" alt="Anees Ul Islam">'
+    + '<div class="row"><a href="https://wa.me/923400480263">Start Your Project</a><a class="ghost" href="shop-system.html">View My Work</a></div>'
+    + '<div class="stats"><div><b>51</b><small>Demo Products</small></div><div><b>3</b><small>Live Shops</small></div><div><b>24/7</b><small>WhatsApp Order</small></div></div>';
+ var first = document.querySelector('section');
+ if(first && first.parentNode){
+  first.parentNode.insertBefore(sec, first);
+  first.style.display = 'none';
+ } else {
+  document.body.insertBefore(sec, document.body.firstChild);
+ }
+ var nav = document.createElement('nav');
+ nav.className = 'bottomnav';
+ nav.innerHTML = '<a class="on" href="index.html">Home</a><a href="shop-system.html">Shop</a><a href="shop-website.html">Work</a><a href="https://wa.me/923400480263">Chat</a>';
+ document.body.appendChild(nav);
+})();
+</script>
 </body>
 </html>
