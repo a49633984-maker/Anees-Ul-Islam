@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete Shop System Demo | Anees Ul Islam</title>
+<meta name="description" content="Complete online shop system demo with products, cart, orders and shop owner panel.">
+<link rel="icon" href="static/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#fff8f3;color:#221631}
+h1,h2,h3{font-family:Manrope,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid #f0e0e6;position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800}
+.brand img{width:44px;height:44px;border-radius:13px;object-fit:cover}
+.brand small{display:block;color:#6f6478;font-weight:600;font-size:12px}
+.tabs{display:flex;gap:8px}
+.tabs button{border:1px solid #f0e0e6;background:#fff;padding:10px 16px;border-radius:99px;font-weight:800;cursor:pointer;font-family:Manrope,sans-serif}
+.tabs button.on{background:linear-gradient(100deg,#f04478,#ff884f);color:#fff;border-color:transparent}
+.hero{padding:38px 0 8px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.12}
+.hero h1 span{color:#f04478}
+.hero p{color:#6f6478;margin:14px auto 0;max-width:620px;font-size:17px;line-height:1.6}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 16px}
+.tools input,.tools select{flex:1;min-width:160px;border:1px solid #f0e0e6;border-radius:14px;padding:14px 16px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding-bottom:110px}
+.card{background:#fff;border:1px solid #f0e0e6;border-radius:20px;overflow:hidden}
+.card .pic{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#fff1f2,#ffedd5)}
+.card .in{padding:15px}
+.card h3{font-size:17px}
+.cat{color:#f04478;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.price{font-family:Manrope,sans-serif;font-weight:800;font-size:19px;margin:8px 0}
+.price s{color:#b7a8bd;font-size:14px;font-weight:600}
+.add{width:100%;border:0;cursor:pointer;color:#fff;font-weight:800;padding:12px;border-radius:13px;background:linear-gradient(100deg,#2563eb,#38bdf8);font-family:Manrope,sans-serif}
+.empty{text-align:center;color:#6f6478;padding:50px 0;grid-column:1/-1}
+#cartBar{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;max-width:640px;margin:auto;background:#221631;color:#fff;border-radius:18px;padding:15px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 24px 50px rgba(34,22,49,.35)}
+#cartBar button{border:0;cursor:pointer;color:#fff;font-weight:800;padding:12px 20px;border-radius:12px;background:linear-gradient(100deg,#f04478,#ff884f);font-family:Manrope,sans-serif}
+.panel{display:none;padding:26px 0 110px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid #f0e0e6;border-radius:18px;padding:18px}
+.stat b{font-family:Manrope,sans-serif;font-size:27px;display:block}
+.stat span{color:#6f6478;font-size:13px;font-weight:700}
+.box{background:#fff;border:1px solid #f0e0e6;border-radius:20px;padding:20px;margin-bottom:18px}
+.box h2{font-size:20px;margin-bottom:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}
+.form input,.form select{border:1px solid #f0e0e6;border-radius:13px;padding:13px 14px;font:inherit;width:100%}
+.btn{border:0;cursor:pointer;color:#fff;font-weight:800;padding:13px 22px;border-radius:13px;background:linear-gradient(100deg,#f04478,#ff884f);font-family:Manrope,sans-serif}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f7e8ee}
+.row:last-child{border-bottom:0}
+.del{border:0;background:#fff1f2;color:#d12e63;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(34,22,49,.55);z-index:50;padding:16px;overflow:auto}
+.sheet{background:#fff;border-radius:22px;max-width:520px;margin:30px auto;padding:24px}
+.sheet h2{margin-bottom:14px}
+.sheet input{width:100%;border:1px solid #f0e0e6;border-radius:13px;padding:13px 14px;font:inherit;margin-bottom:11px}
+.total{display:flex;justify-content:space-between;font-family:Manrope,sans-serif;font-weight:800;font-size:18px;padding:13px 0}
+.close{float:right;border:0;background:#fff1f2;width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer}
+.msg{color:#0e9f6e;font-weight:800;text-align:center;margin-top:12px}
+@media(max-width:560px){.tabs button{padding:9px 12px;font-size:13px}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img src="static/logo.jpg" alt="logo"><div>Shop System<small>Complete demo by Anees</small></div></div>
+<div class="tabs">
+<button id="tabShop" class="on" type="button">🛍 Shop</button>
+<button id="tabOwner" type="button">🔐 Owner</button>
+</div>
+</div></header>
+<main class="wrap">
+<section id="shopView">
+<div class="hero">
+<h1>Complete <span>Shop System</span></h1>
+<p>Products, search, cart and orders. Then open the Owner side to add products and see orders and earnings.</p>
+<p style="direction:rtl;font-size:17px">یہ مکمل دکان کا نظام ہے۔ اوپر Owner دبا کر دیکھیں، وہاں نئی چیز ڈال سکتے ہیں اور آرڈر دیکھ سکتے ہیں۔</p>
+</div>
+<div class="tools">
+<input id="search" placeholder="Search products... تلاش کریں">
+<select id="catFilter"><option value="">All categories</option></select>
+<select id="sortBy">
+<option value="">Sort: normal</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+<option value="name">Name A to Z</option>
+</select>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+<section class="panel" id="ownerView">
+<div class="stats">
+<div class="stat"><b id="stProducts">0</b><span>Products</span></div>
+<div class="stat"><b id="stOrders">0</b><span>Orders</span></div>
+<div class="stat"><b id="stEarn">Rs 0</b><span>Total earnings</span></div>
+<div class="stat"><b id="stToday">0</b><span>Orders today</span></div>
+</div>
+<div class="box">
+<h2>Add new product · نئی چیز ڈالیں</h2>
+<div class="form">
+<input id="pName" placeholder="Product name">
+<input id="pPrice" type="number" placeholder="Price Rs">
+<input id="pOld" type="number" placeholder="Old price (optional)">
+<input id="pCat" placeholder="Category">
+<select id="pEmoji">
+<option>🛍️</option><option>👕</option><option>👟</option><option>📱</option>
+<option>💄</option><option>🍰</option><option>⌚</option><option>🎧</option>
+<option>👜</option><option>🧴</option><option>🍫</option><option>🥤</option>
+</select>
+<button class="btn" id="addProduct" type="button">Add Product</button>
+</div>
+<p class="msg" id="ownerMsg"></p>
+</div>
+<div class="box"><h2>Your products</h2><div id="ownerProducts"></div></div>
+<div class="box"><h2>Orders received · آرڈر</h2><div id="ownerOrders"></div></div>
+<button class="del" id="resetAll" type="button">Reset demo data</button>
+</section>
+</main>
+<div id="cartBar"><div><b id="cartCount">0 items</b><br><span id="cartTotal">Rs 0</span></div><button id="openCart" type="button">Order Now →</button></div>
+<div class="modal" id="cartModal"><div class="sheet">
+<button class="close" id="closeCart" type="button">×</button>
+<h2>Your order</h2>
+<div id="cartItems"></div>
+<div class="total"><span>Total</span><span id="sheetTotal">Rs 0</span></div>
+<input id="cName" placeholder="Your name · آپ کا نام">
+<input id="cPhone" placeholder="Mobile number">
+<input id="cAddress" placeholder="Address · پتہ">
+<button class="btn" id="placeOrder" type="button" style="width:100%">Send Order</button>
+<p class="msg" id="orderMsg"></p>
+</div></div>
+<script>
+var DEFAULT_PRODUCTS = [
+ {id:1,name:'Cotton Shirt',price:1850,old:2400,cat:'Clothes',emoji:'👕'},
+ {id:2,name:'Running Shoes',price:3200,old:4200,cat:'Shoes',emoji:'👟'},
+ {id:3,name:'Wireless Earbuds',price:2750,old:3500,cat:'Mobile',emoji:'🎧'},
+ {id:4,name:'Smart Watch',price:4500,old:6000,cat:'Mobile',emoji:'⌚'},
+ {id:5,name:'Ladies Handbag',price:2600,old:3300,cat:'Bags',emoji:'👜'},
+ {id:6,name:'Face Cream',price:850,old:1100,cat:'Beauty',emoji:'🧴'},
+ {id:7,name:'Lipstick Set',price:1200,old:1600,cat:'Beauty',emoji:'💄'},
+ {id:8,name:'Chocolate Cake',price:1500,old:1800,cat:'Bakery',emoji:'🍰'},
+ {id:9,name:'Mobile Cover',price:550,old:800,cat:'Mobile',emoji:'📱'},
+ {id:10,name:'Jeans Pant',price:2300,old:2900,cat:'Clothes',emoji:'👖'},
+ {id:11,name:'Sunglasses',price:990,old:1400,cat:'Fashion',emoji:'🕶️'},
+ {id:12,name:'Perfume 100ml',price:2100,old:2800,cat:'Beauty',emoji:'🌸'}
+];
+function load(key, fallback){
+ try{
+  var v = localStorage.getItem(key);
+  return v ? JSON.parse(v) : fallback;
+ }catch(e){ return fallback; }
+}
+function save(key, value){
+ try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+}
+var products = load('shopProducts', DEFAULT_PRODUCTS);
+var orders = load('shopOrders', []);
+var cart = {};
+function money(n){ return 'Rs ' + Number(n).toLocaleString('en-PK'); }
+function el(id){ return document.getElementById(id); }
+function categories(){
+ var list = [];
+ products.forEach(function(p){
+  if(list.indexOf(p.cat) === -1) list.push(p.cat);
+ });
+ return list;
+}
+function fillCategories(){
+ var sel = el('catFilter');
+ var now = sel.value;
+ sel.innerHTML = '<option value="">All categories</option>';
+ categories().forEach(function(c){
+  var o = document.createElement('option');
+  o.value = c;
+  o.textContent = c;
+  sel.appendChild(o);
+ });
+ sel.value = now;
+}
+function visibleProducts(){
+ var q = el('search').value.toLowerCase().trim();
+ var cat = el('catFilter').value;
+ var sort = el('sortBy').value;
+ var list = products.filter(function(p){
+  var okName = p.name.toLowerCase().indexOf(q) > -1;
+  var okCat = !cat || p.cat === cat;
+  return okName && okCat;
+ });
+ if(sort === 'low') list.sort(function(a,b){ return a.price - b.price; });
+ if(sort === 'high') list.sort(function(a,b){ return b.price - a.price; });
+ if(sort === 'name') list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+ return list;
+}
+function renderProducts(){
+ fillCategories();
+ var grid = el('grid');
+ var list = visibleProducts();
+ if(!list.length){
+  grid.innerHTML = '<div class="empty">No product found. کوئی چیز نہیں ملی۔</div>';
+  return;
+ }
+ grid.innerHTML = '';
+ list.forEach(function(p){
+  var card = document.createElement('div');
+  card.className = 'card';
+  var old = p.old && p.old > p.price ? ' <s>' + money(p.old) + '</s>' : '';
+  card.innerHTML =
+   '<div class="pic">' + p.emoji + '</div>' +
+   '<div class="in"><div class="cat">' + p.cat + '</div>' +
+   '<h3>' + p.name + '</h3>' +
+   '<div class="price">' + money(p.price) + old + '</div>' +
+   '<button class="add" type="button">Add to Cart 🛒</button></div>';
+  card.querySelector('.add').addEventListener('click', function(){
+   cart[p.id] = (cart[p.id] || 0) + 1;
+   renderCart();
+  });
+  grid.appendChild(card);
+ });
+}
+function cartList(){
+ var list = [];
+ Object.keys(cart).forEach(function(id){
+  var p = products.filter(function(x){ return x.id == id; })[0];
+  if(p) list.push({product:p, qty:cart[id]});
+ });
+ return list;
+}
+function cartTotal(){
+ return cartList().reduce(function(sum, item){
+  return sum + item.product.price * item.qty;
+ }, 0);
+}
+function renderCart(){
+ var list = cartList();
+ var count = list.reduce(function(s,i){ return s + i.qty; }, 0);
+ el('cartBar').style.display = count ? 'flex' : 'none';
+ el('cartCount').textContent = count + (count === 1 ? ' item' : ' items');
+ el('cartTotal').textContent = money(cartTotal());
+ var box = el('cartItems');
+ box.innerHTML = '';
+ list.forEach(function(item){
+  var row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = '<div>' + item.product.emoji + ' <b>' + item.product.name +
+   '</b><br><small>' + money(item.product.price) + ' x ' + item.qty + '</small></div>' +
+   '<div><button class="del" type="button">−</button> <b>' + item.qty +
+   '</b> <button class="del" type="button">+</button></div>';
+  var btns = row.querySelectorAll('button');
+  btns[0].addEventListener('click', function(){
+   cart[item.product.id]--;
+   if(cart[item.product.id] < 1) delete cart[item.product.id];
+   renderCart();
+  });
+  btns[1].addEventListener('click', function(){
+   cart[item.product.id]++;
+   renderCart();
+  });
+  box.appendChild(row);
+ });
+ el('sheetTotal').textContent = money(cartTotal());
+}
+function renderOwner(){
+ el('stProducts').textContent = products.length;
+ el('stOrders').textContent = orders.length;
+ var earn = orders.reduce(function(s,o){ return s + o.total; }, 0);
+ el('stEarn').textContent = money(earn);
+ var today = new Date().toDateString();
+ var todayCount = orders.filter(function(o){
+  return new Date(o.time).toDateString() === today;
+ }).length;
+ el('stToday').textContent = todayCount;
+ var box = el('ownerProducts');
+ box.innerHTML = '';
+ products.forEach(function(p){
+  var row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = '<div>' + p.emoji + ' <b>' + p.name + '</b><br><small>' +
+   p.cat + ' · ' + money(p.price) + '</small></div>';
+  var btn = document.createElement('button');
+  btn.className = 'del';
+  btn.type = 'button';
+  btn.textContent = 'Delete';
+  btn.addEventListener('click', function(){
+   products = products.filter(function(x){ return x.id !== p.id; });
+   save('shopProducts', products);
+   renderProducts();
+   renderOwner();
+  });
+  row.appendChild(btn);
+  box.appendChild(row);
+ });
+ var obox = el('ownerOrders');
+ obox.innerHTML = '';
+ if(!orders.length){
+  obox.innerHTML = '<p style="color:#6f6478">No orders yet. ابھی کوئی آرڈر نہیں آیا۔</p>';
+ }
+ orders.slice().reverse().forEach(function(o){
+  var row = document.createElement('div');
+  row.className = 'row';
+  var items = o.items.map(function(i){
+   return i.name + ' x' + i.qty;
+  }).join(', ');
+  row.innerHTML = '<div><b>' + o.name + '</b> · ' + o.phone +
+   '<br><small>' + items + '<br>' + o.address + '<br>' +
+   new Date(o.time).toLocaleString() + '</small></div>' +
+   '<b>' + money(o.total) + '</b>';
+  obox.appendChild(row);
+ });
+}
+function showView(owner){
+ el('shopView').style.display = owner ? 'none' : 'block';
+ el('ownerView').style.display = owner ? 'block' : 'none';
+ el('tabShop').className = owner ? '' : 'on';
+ el('tabOwner').className = owner ? 'on' : '';
+ if(owner) renderOwner();
+ window.scrollTo(0, 0);
+}
+el('tabShop').addEventListener('click', function(){ showView(false); });
+el('tabOwner').addEventListener('click', function(){ showView(true); });
+el('search').addEventListener('input', renderProducts);
+el('catFilter').addEventListener('change', renderProducts);
+el('sortBy').addEventListener('change', renderProducts);
+el('openCart').addEventListener('click', function(){
+ el('cartModal').style.display = 'block';
+});
+el('closeCart').addEventListener('click', function(){
+ el('cartModal').style.display = 'none';
+});
+el('cartModal').addEventListener('click', function(e){
+ if(e.target === this) this.style.display = 'none';
+});
+el('placeOrder').addEventListener('click', function(){
+ var name = el('cName').value.trim();
+ var phone = el('cPhone').value.trim();
+ var address = el('cAddress').value.trim();
+ if(!name || !phone){
+  el('orderMsg').textContent = 'Name aur number likhein.';
+  el('orderMsg').style.color = '#d12e63';
+  return;
+ }
+ var order = {
+  name:name,
+  phone:phone,
+  address:address,
+  total:cartTotal(),
+  time:Date.now(),
+  items:cartList().map(function(i){
+   return {name:i.product.name, qty:i.qty, price:i.product.price};
+  })
+ };
+ orders.push(order);
+ save('shopOrders', orders);
+ cart = {};
+ renderCart();
+ el('orderMsg').style.color = '#0e9f6e';
+ el('orderMsg').textContent = 'Order mil gaya ✓ Shukria ' + name + '!';
+ setTimeout(function(){
+  el('cartModal').style.display = 'none';
+  el('orderMsg').textContent = '';
+ }, 1800);
+});
+el('addProduct').addEventListener('click', function(){
+ var name = el('pName').value.trim();
+ var price = Number(el('pPrice').value);
+ if(!name || !price){
+  el('ownerMsg').textContent = 'Name aur price likhein.';
+  el('ownerMsg').style.color = '#d12e63';
+  return;
+ }
+ products.unshift({
+  id:Date.now(),
+  name:name,
+  price:price,
+  old:Number(el('pOld').value) || 0,
+  cat:el('pCat').value.trim() || 'General',
+  emoji:el('pEmoji').value
+ });
+ save('shopProducts', products);
+ el('pName').value = '';
+ el('pPrice').value = '';
+ el('pOld').value = '';
+ el('pCat').value = '';
+ el('ownerMsg').style.color = '#0e9f6e';
+ el('ownerMsg').textContent = 'Product lag gaya ✓';
+ renderProducts();
+ renderOwner();
+});
+el('resetAll').addEventListener('click', function(){
+ products = DEFAULT_PRODUCTS;
+ orders = [];
+ cart = {};
+ save('shopProducts', products);
+ save('shopOrders', orders);
+ renderProducts();
+ renderCart();
+ renderOwner();
+ el('ownerMsg').textContent = 'Demo dobara shuru ho gaya.';
+});
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
