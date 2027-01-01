@@ -1,0 +1,8 @@
+body{background:#f6efe6 !important;color:#2d1b10 !important}
+h1,h2,h3{color:#2d1b10 !important}
+.card,.project,.tool,.faq-item,details{background:#fffdf9 !important;border:1px solid #ead9c2 !important;box-shadow:0 14px 34px rgba(107,63,34,.12) !important}
+.btn,button{background:linear-gradient(100deg,#6b3f22,#b9824e) !important;color:#fff8ee !important;border:0 !important}
+.btn-outline{background:transparent !important;color:#6b3f22 !important;border:2px solid #b9824e !important}
+.price{color:#9a6224 !important}
+input,select,textarea{background:#fffdf9 !important;border:1px solid #e2cdaa !important;color:#2d1b10 !important}
+header,nav{background:rgba(246,239,230,.92) !important}
