@@ -1170,5 +1170,20 @@ body{padding-bottom:86px}
  }
 })();
 </script>
+
+<style>
+.float-chat{bottom:96px !important;z-index:10000 !important}
+</style>
+<script>
+(function(){
+ document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
+  if(getComputedStyle(el).position === 'fixed'){
+   el.style.bottom = '96px';
+   el.style.zIndex = '10000';
+   el.style.display = 'flex';
+  }
+ });
+})();
+</script>
 </body>
 </html>
