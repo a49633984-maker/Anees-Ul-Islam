@@ -173,6 +173,26 @@ var IMGS = {
 0:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=70'};
 products.forEach(function(p){ if(!p.img) p.img = IMGS[p.id] || IMGS[0]; });
 
+
+var TYPES = [
+ ['Shirt','Clothes',1],['Shoes','Shoes',2],['Earbuds','Mobile',3],
+ ['Watch','Mobile',4],['Handbag','Bags',5],['Face Cream','Beauty',6],
+ ['Lipstick','Beauty',7],['Cake','Bakery',8],['Mobile Cover','Mobile',9],
+ ['Jeans','Clothes',10],['Sunglasses','Fashion',11],['Perfume','Beauty',12]
+];
+var WORDS = ['Classic','Premium','New','Soft','Royal','Smart','Daily','Special','Golden','Fresh','Comfort','Style','Elegant','Modern','Super','Deluxe','Cotton','Silk','Sport','Urban'];
+var COLOURS = ['Black','White','Blue','Pink','Green','Red','Grey','Brown','Golden','Purple'];
+if(products.length < 500){
+ var n = 1000;
+ while(products.length < 500){
+  var t = TYPES[n % TYPES.length];
+  var name = WORDS[n % WORDS.length] + ' ' + COLOURS[(n * 7) % COLOURS.length] + ' ' + t[0];
+  var price = 450 + ((n * 137) % 5200);
+  products.push({id:n, name:name, price:price, old:price + 300 + (n % 700), cat:t[1], emoji:'🛍️', img:IMGS[t[2]]});
+  n++;
+ }
+}
+var showLimit = 24;
 function money(n){ return 'Rs ' + Number(n).toLocaleString('en-PK'); }
 function el(id){ return document.getElementById(id); }
 function categories(){
@@ -211,7 +231,8 @@ function visibleProducts(){
 function renderProducts(){
  fillCategories();
  var grid = el('grid');
- var list = visibleProducts();
+ var all = visibleProducts();
+ var list = all.slice(0, showLimit);
  if(!list.length){
   grid.innerHTML = '<div class="empty">No product found. کوئی چیز نہیں ملی۔</div>';
   return;
@@ -233,6 +254,18 @@ function renderProducts(){
   });
   grid.appendChild(card);
  });
+ if(all.length > showLimit){
+  var more = document.createElement('button');
+  more.className = 'btn';
+  more.type = 'button';
+  more.style.gridColumn = '1/-1';
+  more.textContent = 'Show More Products · اور دکھائیں (' + (all.length - showLimit) + ' left)';
+  more.addEventListener('click', function(){
+   showLimit += 24;
+   renderProducts();
+  });
+  grid.appendChild(more);
+ }
 }
 function cartList(){
  var list = [];
@@ -334,7 +367,7 @@ function showView(owner){
 }
 el('tabShop').addEventListener('click', function(){ showView(false); });
 el('tabOwner').addEventListener('click', function(){ showView(true); });
-el('search').addEventListener('input', renderProducts);
+el('search').addEventListener('input', function(){ showLimit = 24; renderProducts(); });
 el('catFilter').addEventListener('change', renderProducts);
 el('sortBy').addEventListener('change', renderProducts);
 el('openCart').addEventListener('click', function(){
