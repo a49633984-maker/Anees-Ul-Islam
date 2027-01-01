@@ -1062,5 +1062,54 @@ document.getElementById('askForm').addEventListener('submit',function(e){
 });
 })();
 </script>
-<link rel="stylesheet" href="static/theme.css"></body>
+<link rel="stylesheet" href="static/theme.css">
+<style>
+.premium{max-width:1100px;margin:28px auto;padding:0 18px;font-family:Manrope,sans-serif}
+.premium .hero{position:relative;border-radius:32px;overflow:hidden;min-height:430px;background:url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=80') center/cover}
+.premium .hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(45,27,16,.88),rgba(45,27,16,.35),transparent)}
+.premium .hero .in{position:relative;padding:42px 26px;color:#fff8ee;max-width:560px}
+.premium .tag{letter-spacing:.22em;font-size:12px;font-weight:900;color:#e3b778}
+.premium h2{font-size:42px;line-height:1.05;margin:14px 0;color:#fff8ee !important}
+.premium p{line-height:1.7;opacity:.94}
+.premium .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.premium .row a{padding:15px 24px;border-radius:99px;text-decoration:none;font-weight:900;background:linear-gradient(100deg,#b9824e,#e3b778);color:#2d1b10}
+.premium .row a.ghost{background:rgba(255,248,238,.14);color:#fff8ee;border:1px solid rgba(255,248,238,.6)}
+.premium .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.premium .work{background:#fffdf9;border:1px solid #ead9c2;border-radius:26px;overflow:hidden;box-shadow:0 16px 38px rgba(107,63,34,.14);text-decoration:none;color:#2d1b10}
+.premium .work img{width:100%;height:190px;object-fit:cover;display:block}
+.premium .work div{padding:18px}
+.premium .work h3{margin:0 0 8px;font-size:21px}
+.premium .work p{margin:0;color:#6b5546}
+.premium .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.premium .step{background:#2d1b10;color:#fff8ee;border-radius:24px;padding:22px}
+.premium .step b{font-size:34px;color:#e3b778}
+.premium .step h3{color:#fff8ee !important;margin:10px 0 6px}
+.premium .step p{margin:0;opacity:.85}
+</style>
+<script>
+(function(){
+ if(document.querySelector('.premium')) return;
+ var sec = document.createElement('section');
+ sec.className = 'premium';
+ sec.innerHTML =
+ '<div class="hero"><div class="in"><div class="tag">ANEES UL ISLAM · WEBSITE STUDIO</div>'
+ + '<h2>A shop website that looks expensive.</h2>'
+ + '<p>Real photos, fast pages, WhatsApp ordering and a design your customers will trust from the first second.</p>'
+ + '<div class="row"><a href="shop-system.html">See Complete Shop</a><a class="ghost" href="https://wa.me/923400480263">Start on WhatsApp</a></div></div></div>'
+ + '<div class="grid">'
+ + '<a class="work" href="demo/sky-marketing.html"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80"><div><h3>Cosmetics Shop</h3><p>Products, cart and WhatsApp order in one place.</p></div></a>'
+ + '<a class="work" href="demo/noor-bakery.html"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"><div><h3>Bakery Website</h3><p>Fresh cakes, menu and easy ordering.</p></div></a>'
+ + '<a class="work" href="shop-system.html"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80"><div><h3>Complete Shop System</h3><p>Owner panel, products, search and checkout.</p></div></a>'
+ + '</div>'
+ + '<div class="steps">'
+ + '<div class="step"><b>01</b><h3>You tell me</h3><p>Your shop name, products and photos.</p></div>'
+ + '<div class="step"><b>02</b><h3>I design</h3><p>A premium look made for your customers.</p></div>'
+ + '<div class="step"><b>03</b><h3>You sell</h3><p>Orders come straight to your WhatsApp.</p></div>'
+ + '</div>';
+ var footer = document.querySelector('footer');
+ if(footer) footer.parentNode.insertBefore(sec, footer);
+ else document.body.appendChild(sec);
+})();
+</script>
+</body>
 </html>
