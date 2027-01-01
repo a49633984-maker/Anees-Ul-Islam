@@ -219,6 +219,12 @@ var BEAUTY = [
 {id:4011,name:'Vitamin Serum',price:1950,old:2550,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80'},
 ];
 BEAUTY.slice().reverse().forEach(function(p){ if(!products.some(function(x){ return x.id === p.id; })) products.unshift(p); });
+
+products.forEach(function(p){
+ if(/cycl|bike/i.test(p.name)){
+  p.img = 'https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=900&q=80';
+ }
+});
 var showLimit = 24;
 function money(n){ return 'Rs ' + Number(n).toLocaleString('en-PK'); }
 function el(id){ return document.getElementById(id); }
