@@ -106,7 +106,7 @@ header{background:#fff;border-bottom:1px solid #f0e0e6;position:sticky;top:0;z-i
 <input id="pCat" placeholder="Category">
 <select id="pEmoji">
 <option></option><option></option><option></option><option></option>
-<option></option><option></option><option>⌚</option><option></option>
+<option></option><option></option><option><img class="realicon" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt=""></option><option></option>
 <option></option><option></option><option></option><option></option>
 </select>
 <button class="btn" id="addProduct" type="button">Add Product</button>
@@ -135,7 +135,7 @@ var DEFAULT_PRODUCTS = [
  {id:1,name:'Cotton Shirt',price:1850,old:2400,cat:'Clothes',emoji:''},
  {id:2,name:'Running Shoes',price:3200,old:4200,cat:'Shoes',emoji:''},
  {id:3,name:'Wireless Earbuds',price:2750,old:3500,cat:'Mobile',emoji:''},
- {id:4,name:'Smart Watch',price:4500,old:6000,cat:'Mobile',emoji:'⌚'},
+ {id:4,name:'Smart Watch',price:4500,old:6000,cat:'Mobile',emoji:'<img class="realicon" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="">'},
  {id:5,name:'Ladies Handbag',price:2600,old:3300,cat:'Bags',emoji:''},
  {id:6,name:'Face Cream',price:850,old:1100,cat:'Beauty',emoji:''},
  {id:7,name:'Lipstick Set',price:1200,old:1600,cat:'Beauty',emoji:''},
@@ -593,5 +593,5 @@ input,select{background:#fffdf9 !important;border:1px solid #e2cdaa !important;c
 .quickview .price{color:#9a6224 !important}
 .quickview a{background:linear-gradient(100deg,#6b3f22,#b9824e) !important}
 </style>
-</body>
+<style>.realicon{width:58px;height:58px;border-radius:16px;object-fit:cover;display:block;margin-bottom:12px}</style></body>
 </html>
