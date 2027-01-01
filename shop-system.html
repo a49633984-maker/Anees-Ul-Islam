@@ -67,8 +67,8 @@ header{background:#fff;border-bottom:1px solid #f0e0e6;position:sticky;top:0;z-i
 <header><div class="wrap bar">
 <div class="brand"><img src="static/logo.jpg" alt="logo"><div>Shop System<small>Complete demo by Anees</small></div></div>
 <div class="tabs">
-<button id="tabShop" class="on" type="button">🛍 Shop</button>
-<button id="tabOwner" type="button">🔐 Owner</button>
+<button id="tabShop" class="on" type="button"> Shop</button>
+<button id="tabOwner" type="button"> Owner</button>
 </div>
 </div></header>
 <main class="wrap">
@@ -105,9 +105,9 @@ header{background:#fff;border-bottom:1px solid #f0e0e6;position:sticky;top:0;z-i
 <input id="pOld" type="number" placeholder="Old price (optional)">
 <input id="pCat" placeholder="Category">
 <select id="pEmoji">
-<option>🛍️</option><option>👕</option><option>👟</option><option>📱</option>
-<option>💄</option><option>🍰</option><option>⌚</option><option>🎧</option>
-<option>👜</option><option>🧴</option><option>🍫</option><option>🥤</option>
+<option></option><option></option><option></option><option></option>
+<option></option><option></option><option>⌚</option><option></option>
+<option></option><option></option><option></option><option></option>
 </select>
 <button class="btn" id="addProduct" type="button">Add Product</button>
 </div>
@@ -132,18 +132,18 @@ header{background:#fff;border-bottom:1px solid #f0e0e6;position:sticky;top:0;z-i
 </div></div>
 <script>
 var DEFAULT_PRODUCTS = [
- {id:1,name:'Cotton Shirt',price:1850,old:2400,cat:'Clothes',emoji:'👕'},
- {id:2,name:'Running Shoes',price:3200,old:4200,cat:'Shoes',emoji:'👟'},
- {id:3,name:'Wireless Earbuds',price:2750,old:3500,cat:'Mobile',emoji:'🎧'},
+ {id:1,name:'Cotton Shirt',price:1850,old:2400,cat:'Clothes',emoji:''},
+ {id:2,name:'Running Shoes',price:3200,old:4200,cat:'Shoes',emoji:''},
+ {id:3,name:'Wireless Earbuds',price:2750,old:3500,cat:'Mobile',emoji:''},
  {id:4,name:'Smart Watch',price:4500,old:6000,cat:'Mobile',emoji:'⌚'},
- {id:5,name:'Ladies Handbag',price:2600,old:3300,cat:'Bags',emoji:'👜'},
- {id:6,name:'Face Cream',price:850,old:1100,cat:'Beauty',emoji:'🧴'},
- {id:7,name:'Lipstick Set',price:1200,old:1600,cat:'Beauty',emoji:'💄'},
- {id:8,name:'Chocolate Cake',price:1500,old:1800,cat:'Bakery',emoji:'🍰'},
- {id:9,name:'Mobile Cover',price:550,old:800,cat:'Mobile',emoji:'📱'},
- {id:10,name:'Jeans Pant',price:2300,old:2900,cat:'Clothes',emoji:'👖'},
- {id:11,name:'Sunglasses',price:990,old:1400,cat:'Fashion',emoji:'🕶️'},
- {id:12,name:'Perfume 100ml',price:2100,old:2800,cat:'Beauty',emoji:'🌸'}
+ {id:5,name:'Ladies Handbag',price:2600,old:3300,cat:'Bags',emoji:''},
+ {id:6,name:'Face Cream',price:850,old:1100,cat:'Beauty',emoji:''},
+ {id:7,name:'Lipstick Set',price:1200,old:1600,cat:'Beauty',emoji:''},
+ {id:8,name:'Chocolate Cake',price:1500,old:1800,cat:'Bakery',emoji:''},
+ {id:9,name:'Mobile Cover',price:550,old:800,cat:'Mobile',emoji:''},
+ {id:10,name:'Jeans Pant',price:2300,old:2900,cat:'Clothes',emoji:''},
+ {id:11,name:'Sunglasses',price:990,old:1400,cat:'Fashion',emoji:''},
+ {id:12,name:'Perfume 100ml',price:2100,old:2800,cat:'Beauty',emoji:''}
 ];
 function load(key, fallback){
  try{
@@ -274,7 +274,7 @@ function renderProducts(){
    '<div class="in"><div class="cat">' + p.cat + '</div>' +
    '<h3>' + p.name + '</h3>' +
    '<div class="price">' + money(p.price) + old + '</div>' +
-   '<button class="add" type="button">Add to Cart 🛒</button></div>';
+   '<button class="add" type="button">Add to Cart </button></div>';
   card.querySelector('.add').addEventListener('click', function(){
    cart[p.id] = (cart[p.id] || 0) + 1;
    renderCart();
@@ -430,7 +430,7 @@ el('placeOrder').addEventListener('click', function(){
  cart = {};
  renderCart();
  el('orderMsg').style.color = '#0e9f6e';
- el('orderMsg').textContent = 'Order mil gaya ✓ Shukria ' + name + '!';
+ el('orderMsg').textContent = 'Order mil gaya  Shukria ' + name + '!';
  setTimeout(function(){
   el('cartModal').style.display = 'none';
   el('orderMsg').textContent = '';
@@ -458,7 +458,7 @@ el('addProduct').addEventListener('click', function(){
  el('pOld').value = '';
  el('pCat').value = '';
  el('ownerMsg').style.color = '#0e9f6e';
- el('ownerMsg').textContent = 'Product lag gaya ✓';
+ el('ownerMsg').textContent = 'Product lag gaya ';
  renderProducts();
  renderOwner();
 });
@@ -553,6 +553,24 @@ renderCart();
  }
  watch();
  setInterval(watch, 1200);
+})();
+</script>
+
+<style>
+.btnimg{width:27px;height:27px;border-radius:50%;object-fit:cover;vertical-align:-8px;margin-right:7px;border:2px solid rgba(255,255,255,.8)}
+</style>
+<script>
+(function(){
+ document.querySelectorAll('button,a').forEach(function(el){
+  var t = el.textContent.trim();
+  if(el.querySelector('.btnimg')) return;
+  if(t === 'Shop'){
+   el.innerHTML = '<img class="btnimg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=200&q=80">Shop';
+  }
+  if(t === 'Owner'){
+   el.innerHTML = '<img class="btnimg" src="static/profile.jpg">Owner';
+  }
+ });
 })();
 </script>
 </body>
