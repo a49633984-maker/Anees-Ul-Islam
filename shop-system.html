@@ -174,24 +174,36 @@ var IMGS = {
 products.forEach(function(p){ if(!p.img) p.img = IMGS[p.id] || IMGS[0]; });
 
 
-var TYPES = [
- ['Shirt','Clothes',1],['Shoes','Shoes',2],['Earbuds','Mobile',3],
- ['Watch','Mobile',4],['Handbag','Bags',5],['Face Cream','Beauty',6],
- ['Lipstick','Beauty',7],['Cake','Bakery',8],['Mobile Cover','Mobile',9],
- ['Jeans','Clothes',10],['Sunglasses','Fashion',11],['Perfume','Beauty',12]
+var EXTRA = [
+{id:3000,name:'Cotton Hoodie',price:2450,old:2950,cat:'Clothes',emoji:'',img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=70'},
+{id:3001,name:'Summer Dress',price:3250,old:3750,cat:'Clothes',emoji:'',img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=70'},
+{id:3002,name:'Leather Jacket',price:6850,old:7350,cat:'Clothes',emoji:'',img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=70'},
+{id:3003,name:'White Sneakers',price:3650,old:4150,cat:'Shoes',emoji:'',img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=70'},
+{id:3004,name:'Running Shoes',price:4250,old:4750,cat:'Shoes',emoji:'',img:'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=70'},
+{id:3005,name:'Ladies Heels',price:2950,old:3450,cat:'Shoes',emoji:'',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=70'},
+{id:3006,name:'Winter Boots',price:5450,old:5950,cat:'Shoes',emoji:'',img:'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=600&q=70'},
+{id:3007,name:'Wireless Headphones',price:3850,old:4350,cat:'Mobile',emoji:'',img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=70'},
+{id:3008,name:'Smart Watch',price:4650,old:5150,cat:'Mobile',emoji:'',img:'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=70'},
+{id:3009,name:'Smart Phone',price:28500,old:29000,cat:'Mobile',emoji:'',img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=70'},
+{id:3010,name:'Digital Camera',price:24500,old:25000,cat:'Mobile',emoji:'',img:'https://images.unsplash.com/photo-1526170375885-4d8ecf77b61f?auto=format&fit=crop&w=600&q=70'},
+{id:3011,name:'Bluetooth Speaker',price:3350,old:3850,cat:'Mobile',emoji:'',img:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=70'},
+{id:3012,name:'Gaming Keyboard',price:2750,old:3250,cat:'Mobile',emoji:'',img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=70'},
+{id:3013,name:'School Backpack',price:2250,old:2750,cat:'Bags',emoji:'',img:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=70'},
+{id:3014,name:'Leather Wallet',price:1450,old:1950,cat:'Bags',emoji:'',img:'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=70'},
+{id:3015,name:'Makeup Brush Set',price:1250,old:1750,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=70'},
+{id:3016,name:'Nail Polish Set',price:850,old:1350,cat:'Beauty',emoji:'',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=70'},
+{id:3017,name:'Cupcakes Box',price:950,old:1450,cat:'Bakery',emoji:'',img:'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=70'},
+{id:3018,name:'Fresh Bread',price:350,old:850,cat:'Bakery',emoji:'',img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=70'},
+{id:3019,name:'Coffee Pack',price:1150,old:1650,cat:'Bakery',emoji:'',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=70'},
+{id:3020,name:'Table Lamp',price:2650,old:3150,cat:'Home',emoji:'',img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=70'},
+{id:3021,name:'Comfort Chair',price:8950,old:9450,cat:'Home',emoji:'',img:'https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=70'},
+{id:3022,name:'Indoor Plant',price:750,old:1250,cat:'Home',emoji:'',img:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=70'},
+{id:3023,name:'Ceramic Mug',price:650,old:1150,cat:'Home',emoji:'',img:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=70'},
+{id:3024,name:'Steel Bottle',price:950,old:1450,cat:'Home',emoji:'',img:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=70'},
+{id:3025,name:'City Bicycle',price:18500,old:19000,cat:'Sports',emoji:'',img:'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=70'},
+{id:3026,name:'Soft Teddy Bear',price:1350,old:1850,cat:'Kids',emoji:'',img:'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=70'},
 ];
-var WORDS = ['Classic','Premium','New','Soft','Royal','Smart','Daily','Special','Golden','Fresh','Comfort','Style','Elegant','Modern','Super','Deluxe','Cotton','Silk','Sport','Urban'];
-var COLOURS = ['Black','White','Blue','Pink','Green','Red','Grey','Brown','Golden','Purple'];
-if(products.length < 500){
- var n = 1000;
- while(products.length < 500){
-  var t = TYPES[n % TYPES.length];
-  var name = WORDS[n % WORDS.length] + ' ' + COLOURS[(n * 7) % COLOURS.length] + ' ' + t[0];
-  var price = 450 + ((n * 137) % 5200);
-  products.push({id:n, name:name, price:price, old:price + 300 + (n % 700), cat:t[1], emoji:'🛍️', img:IMGS[t[2]]});
-  n++;
- }
-}
+EXTRA.forEach(function(p){ if(!products.some(function(x){ return x.id === p.id; })) products.push(p); });
 var showLimit = 24;
 function money(n){ return 'Rs ' + Number(n).toLocaleString('en-PK'); }
 function el(id){ return document.getElementById(id); }
